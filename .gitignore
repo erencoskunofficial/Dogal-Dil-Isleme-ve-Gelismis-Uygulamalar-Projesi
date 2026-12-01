@@ -12,3 +12,6 @@ Veri_Seti_Hazirlik_Kenan/
 
 # Aday sürümler (yalnızca kesin sürümler depoda tutulur)
 surumler/*-rc/
+
+# API anahtarları (asla commit edilmez)
+.env

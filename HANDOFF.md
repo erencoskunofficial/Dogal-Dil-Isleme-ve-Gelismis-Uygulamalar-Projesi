@@ -1,6 +1,6 @@
 # HANDOFF — Bankacılık Mevzuatı RAG Projesi
 
-Son güncelleme: 1 Aralık 2026 · Yazan: Claude (Eren'in oturumu) · Yeni bilgisayarda bu dosyayla devam edilir.
+Son güncelleme: 2 Aralık 2026 · Yazan: Claude (Eren'in oturumu) · Yeni bilgisayarda bu dosyayla devam edilir.
 
 ## Hedef
 Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna ait akademik bildiri. Ekip: **Eren** (kullanıcı) ve **Kenan**. Plan: `Proje_Plani.docx`, fazlar 1–8.
@@ -15,9 +15,10 @@ Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna a
 | 2.3 Kalite kontrolü | ✅ Otomatik kontrol 0 hata, bağımsız ajan denetimi yapıldı, **`surumler/v1.0` donduruldu** |
 | 2.3 İnsan kontrolü | ⏳ Eren soruları okudu, "okey" dedi. Excel'e resmî ONAY yazılmadı; gerekirse `testseti/birlesik_insan_kontrol.xlsx` |
 | 2.4 Faz sonu test raporu | ⏭️ Eren'in kararıyla atlandı |
-| **3. RAG'sız model seçimi** | **▶️ SIRADAKİ İŞ** |
-| 4. Retrieval karşılaştırması | Kenan. Chunk setleri henüz üretilmedi (aşağıya bakın) |
-| 5–8 | Başlanmadı |
+| 3. RAG'sız baseline | ✅ Bitti (`deneyler/sonuclar/faz3/ozet.md`). 20 cevabın elle kontrolü (yargıç uyumu) bekliyor |
+| **4. Retrieval karşılaştırması** | **▶️ Kenan, şartname: `FAZ4_KENAN_IS_PAKETI.md`** |
+| 5. RAG + model | Faz 4 bitince; 3 modelin hepsi girer |
+| 6–8 | Başlanmadı |
 
 ## Yeni bilgisayarda kurulum
 
@@ -50,33 +51,27 @@ python -X utf8 -I araclar/soru_dogrula.py --birlesik         # Hata: 0 demeli
   - Bunlarda doğru davranış "korpusta yok" demektir.
   - K048 ve K050 sınırda: "ceza var ama tutarı korpusta yok" diyen cevap doğru sayılmalı.
 
-## SIRADAKİ İŞ: Faz 3, RAG'sız baseline
+## Faz 3 özeti (2 Aralık 2026)
 
-**Amaç:** Planda 3–4 model var, açık ve kapalı kaynak karışık. Modeller belge verilmeden 100 soruyu cevaplar. Ölçülecekler:
-- doğruluk
-- "bilmiyorum" davranışı: cevapsız sorularda reddetme oranı, cevaplanabilir sorularda gereksiz reddetme
-- yanlış öncülü düzeltme
+**Kararlar (tekrar tartışmayın):**
+- Modeller: `gpt-6.1-terra` (OpenAI), `deepseek-flash` (DeepSeek), Gemma 4 (`gemma4` = gemma-4-26b-a4b-awq, vLLM `http://192.168.0.239:5521/v1`, Forti VPN gerekir). Faz 3'te eleme yok; üçü de Faz 5'e girer, uygulama için tek model Faz 5 sonunda seçilir. Claude modelleri aday değil, çünkü yargıç Claude.
+- Metrikler (az tutuldu): doğruluk (0/0,5/1), cevapsız sorularda "bilmiyorum" oranı, atıf doğruluğu; Faz 5'te + sadakat. Faz 4: Recall@5 ve MRR@10.
+- Yargıç: 3 Claude Sonnet 5.5 ajanı kör puanlar (talimat `deneyler/istemler/yargic_faz3.md`), Claude Opus 5.5 denetler. API anahtarı yok; Claude Code aboneliği.
+- API anahtarları kökteki `.env` dosyasında (gitignore'da): `OPENAI_API_KEY`, `DEEPSEEK_API_KEY`.
 
-**Önerilen adımlar:**
-1. Eren'e sorulacak: hangi modeller ve hangi API anahtarları var (OpenAI, Anthropic, Google, Ollama ile yerel Qwen/Llama/Gemma vb.)? Planda "kapalı model referans olarak tutulur" diyor.
-2. `deneyler/faz3_baseline.py` yazılacak:
-   - `surumler/v1.0/testseti/*_sorular.jsonl` okunur.
-   - Her modele aynı Türkçe sistem istemi verilir: "Türk bankacılık mevzuatı uzmanısın; emin değilsen 'bilmiyorum' de; dayandığın mevzuatı belirt."
-   - Cevaplar `deneyler/sonuclar/faz3/<model>.jsonl` dosyasına yazılır.
-   - Sıcaklık 0 olur, tekrarlanabilirlik için model sürümü ve tarih kaydedilir.
-3. `deneyler/degerlendir.py` yazılacak:
-   - Doğruluk: LLM yargıç beklenen cevap ve `anahtar_bilgiler` ile karşılaştırır, 0/0,5/1 puan verir.
-   - Cevapsız sorularda reddetme oranı.
-   - Yanlış öncül sorularında öncülü düzeltme oranı.
-   - Sonuçlar soru tipi, zorluk ve belgeye göre kırılır.
-   - Yargıç istemi sabit tutulur, bir örneklem elle kontrol edilir.
-4. Çıktı: `deneyler/sonuclar/faz3/ozet.md` (RAG'sız başarı tablosu) → 3.3'te Faz 5'e girecek 2–3 model seçilir.
+**Sonuç:** Doğruluk Terra 47,7 · DeepSeek 32,6 · Gemma 27,3. Gemma neredeyse hiç "bilmiyorum" demiyor, atıflarının %52'si yanlış; Terra ve DeepSeek cevaplanabilir soruların ~%35'inde gereksiz reddediyor. Maliyet < 1,5 $.
 
-**Faz 4 için hazırlık (Kenan'ın işi, istenirse öne alınabilir):** `chunklar/madde.jsonl`, `chunklar/fikra.jsonl` ve `chunklar/sabit500.jsonl` dosyaları `maddeler.jsonl`'den üretilecek.
-- Her chunk `birim_id` ve sayfa taşır.
-- Çok uzun maddeler (5411 md. 134: 2.409 kelime) madde bazlı sette fıkralara bölünür.
-- Mülga maddeler ve kart yönetmeliğinin başvuru formu ekleri (`ekbolum*`) hariç tutulabilir.
-- Vektör veritabanı Qdrant (planda sabit).
+**Yeniden çalıştırma:**
+```bash
+py -X utf8 -I deneyler/faz3_baseline.py --model hepsi      # kaldığı yerden devam eder
+py -X utf8 -I deneyler/degerlendir.py hazirla|dogrula|birlestir
+```
+Notlar: Terra `temperature` kabul etmiyor (varsayılan 1); DeepSeek düşünme modunda, çıktı sınırı 16.000.
+
+**Açık işler:**
+1. Eren 20 cevabı elle puanlar → yargıçla uyum oranı (bildiri için).
+2. Kenan Faz 4'ü bitirip push eder → Faz 5: `deneyler/faz4/ara.py` ile ilk 5 chunk modele verilir, aynı 100 soru, aynı yargıç süreci + sadakat.
+3. `Proje_Plani.docx` 3.3 ve 5.1 satırları güncellenmeli (eleme yok, 3 model devam).
 
 ## Araçlar
 | Betik | İş |

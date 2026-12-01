@@ -1,0 +1,1202 @@
+{
+ "X001": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K008"
+ },
+ "X002": {
+  "model": "gemma4",
+  "soru_id": "E007"
+ },
+ "X003": {
+  "model": "gemma4",
+  "soru_id": "K042"
+ },
+ "X004": {
+  "model": "gemma4",
+  "soru_id": "K029"
+ },
+ "X005": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E032"
+ },
+ "X006": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E008"
+ },
+ "X007": {
+  "model": "gemma4",
+  "soru_id": "K028"
+ },
+ "X008": {
+  "model": "deepseek-flash",
+  "soru_id": "E005"
+ },
+ "X009": {
+  "model": "deepseek-flash",
+  "soru_id": "K046"
+ },
+ "X010": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E023"
+ },
+ "X011": {
+  "model": "deepseek-flash",
+  "soru_id": "K028"
+ },
+ "X012": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K031"
+ },
+ "X013": {
+  "model": "gemma4",
+  "soru_id": "E048"
+ },
+ "X014": {
+  "model": "deepseek-flash",
+  "soru_id": "E036"
+ },
+ "X015": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E002"
+ },
+ "X016": {
+  "model": "gemma4",
+  "soru_id": "K027"
+ },
+ "X017": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E021"
+ },
+ "X018": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E049"
+ },
+ "X019": {
+  "model": "deepseek-flash",
+  "soru_id": "K011"
+ },
+ "X020": {
+  "model": "deepseek-flash",
+  "soru_id": "E049"
+ },
+ "X021": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K048"
+ },
+ "X022": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E035"
+ },
+ "X023": {
+  "model": "gemma4",
+  "soru_id": "E028"
+ },
+ "X024": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E029"
+ },
+ "X025": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K041"
+ },
+ "X026": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E036"
+ },
+ "X027": {
+  "model": "deepseek-flash",
+  "soru_id": "K027"
+ },
+ "X028": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E019"
+ },
+ "X029": {
+  "model": "gemma4",
+  "soru_id": "E035"
+ },
+ "X030": {
+  "model": "deepseek-flash",
+  "soru_id": "K002"
+ },
+ "X031": {
+  "model": "deepseek-flash",
+  "soru_id": "K025"
+ },
+ "X032": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E044"
+ },
+ "X033": {
+  "model": "deepseek-flash",
+  "soru_id": "K044"
+ },
+ "X034": {
+  "model": "deepseek-flash",
+  "soru_id": "K029"
+ },
+ "X035": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K021"
+ },
+ "X036": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E034"
+ },
+ "X037": {
+  "model": "gemma4",
+  "soru_id": "K049"
+ },
+ "X038": {
+  "model": "gemma4",
+  "soru_id": "E036"
+ },
+ "X039": {
+  "model": "gemma4",
+  "soru_id": "K014"
+ },
+ "X040": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K006"
+ },
+ "X041": {
+  "model": "deepseek-flash",
+  "soru_id": "K040"
+ },
+ "X042": {
+  "model": "gemma4",
+  "soru_id": "E001"
+ },
+ "X043": {
+  "model": "deepseek-flash",
+  "soru_id": "E031"
+ },
+ "X044": {
+  "model": "deepseek-flash",
+  "soru_id": "K001"
+ },
+ "X045": {
+  "model": "gemma4",
+  "soru_id": "K021"
+ },
+ "X046": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E040"
+ },
+ "X047": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K003"
+ },
+ "X048": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E003"
+ },
+ "X049": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E001"
+ },
+ "X050": {
+  "model": "gemma4",
+  "soru_id": "E025"
+ },
+ "X051": {
+  "model": "gemma4",
+  "soru_id": "K018"
+ },
+ "X052": {
+  "model": "deepseek-flash",
+  "soru_id": "K032"
+ },
+ "X053": {
+  "model": "deepseek-flash",
+  "soru_id": "K022"
+ },
+ "X054": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K045"
+ },
+ "X055": {
+  "model": "deepseek-flash",
+  "soru_id": "E043"
+ },
+ "X056": {
+  "model": "gemma4",
+  "soru_id": "E024"
+ },
+ "X057": {
+  "model": "gemma4",
+  "soru_id": "K019"
+ },
+ "X058": {
+  "model": "gemma4",
+  "soru_id": "E023"
+ },
+ "X059": {
+  "model": "deepseek-flash",
+  "soru_id": "K050"
+ },
+ "X060": {
+  "model": "deepseek-flash",
+  "soru_id": "K037"
+ },
+ "X061": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K038"
+ },
+ "X062": {
+  "model": "gemma4",
+  "soru_id": "E032"
+ },
+ "X063": {
+  "model": "deepseek-flash",
+  "soru_id": "K036"
+ },
+ "X064": {
+  "model": "deepseek-flash",
+  "soru_id": "E050"
+ },
+ "X065": {
+  "model": "deepseek-flash",
+  "soru_id": "K026"
+ },
+ "X066": {
+  "model": "gemma4",
+  "soru_id": "K035"
+ },
+ "X067": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K011"
+ },
+ "X068": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E041"
+ },
+ "X069": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K034"
+ },
+ "X070": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E012"
+ },
+ "X071": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E016"
+ },
+ "X072": {
+  "model": "gemma4",
+  "soru_id": "E022"
+ },
+ "X073": {
+  "model": "gemma4",
+  "soru_id": "E005"
+ },
+ "X074": {
+  "model": "deepseek-flash",
+  "soru_id": "K038"
+ },
+ "X075": {
+  "model": "deepseek-flash",
+  "soru_id": "K034"
+ },
+ "X076": {
+  "model": "gemma4",
+  "soru_id": "K043"
+ },
+ "X077": {
+  "model": "gemma4",
+  "soru_id": "E004"
+ },
+ "X078": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K027"
+ },
+ "X079": {
+  "model": "gemma4",
+  "soru_id": "E034"
+ },
+ "X080": {
+  "model": "deepseek-flash",
+  "soru_id": "E037"
+ },
+ "X081": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K001"
+ },
+ "X082": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K020"
+ },
+ "X083": {
+  "model": "deepseek-flash",
+  "soru_id": "K023"
+ },
+ "X084": {
+  "model": "gemma4",
+  "soru_id": "K023"
+ },
+ "X085": {
+  "model": "deepseek-flash",
+  "soru_id": "E011"
+ },
+ "X086": {
+  "model": "deepseek-flash",
+  "soru_id": "E002"
+ },
+ "X087": {
+  "model": "deepseek-flash",
+  "soru_id": "E006"
+ },
+ "X088": {
+  "model": "gemma4",
+  "soru_id": "K003"
+ },
+ "X089": {
+  "model": "gemma4",
+  "soru_id": "E044"
+ },
+ "X090": {
+  "model": "deepseek-flash",
+  "soru_id": "K039"
+ },
+ "X091": {
+  "model": "gemma4",
+  "soru_id": "E011"
+ },
+ "X092": {
+  "model": "gemma4",
+  "soru_id": "E042"
+ },
+ "X093": {
+  "model": "gemma4",
+  "soru_id": "E014"
+ },
+ "X094": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E004"
+ },
+ "X095": {
+  "model": "deepseek-flash",
+  "soru_id": "E045"
+ },
+ "X096": {
+  "model": "gemma4",
+  "soru_id": "K034"
+ },
+ "X097": {
+  "model": "gemma4",
+  "soru_id": "E017"
+ },
+ "X098": {
+  "model": "deepseek-flash",
+  "soru_id": "E035"
+ },
+ "X099": {
+  "model": "gemma4",
+  "soru_id": "E020"
+ },
+ "X100": {
+  "model": "gemma4",
+  "soru_id": "K030"
+ },
+ "X101": {
+  "model": "deepseek-flash",
+  "soru_id": "K004"
+ },
+ "X102": {
+  "model": "gemma4",
+  "soru_id": "E031"
+ },
+ "X103": {
+  "model": "deepseek-flash",
+  "soru_id": "K041"
+ },
+ "X104": {
+  "model": "gemma4",
+  "soru_id": "E037"
+ },
+ "X105": {
+  "model": "deepseek-flash",
+  "soru_id": "E047"
+ },
+ "X106": {
+  "model": "gemma4",
+  "soru_id": "E046"
+ },
+ "X107": {
+  "model": "gemma4",
+  "soru_id": "K011"
+ },
+ "X108": {
+  "model": "gemma4",
+  "soru_id": "E009"
+ },
+ "X109": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E046"
+ },
+ "X110": {
+  "model": "deepseek-flash",
+  "soru_id": "E032"
+ },
+ "X111": {
+  "model": "gemma4",
+  "soru_id": "K048"
+ },
+ "X112": {
+  "model": "deepseek-flash",
+  "soru_id": "E008"
+ },
+ "X113": {
+  "model": "gemma4",
+  "soru_id": "K006"
+ },
+ "X114": {
+  "model": "deepseek-flash",
+  "soru_id": "E021"
+ },
+ "X115": {
+  "model": "deepseek-flash",
+  "soru_id": "K010"
+ },
+ "X116": {
+  "model": "gemma4",
+  "soru_id": "K050"
+ },
+ "X117": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E045"
+ },
+ "X118": {
+  "model": "gemma4",
+  "soru_id": "K041"
+ },
+ "X119": {
+  "model": "gemma4",
+  "soru_id": "K032"
+ },
+ "X120": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E011"
+ },
+ "X121": {
+  "model": "gemma4",
+  "soru_id": "K031"
+ },
+ "X122": {
+  "model": "gemma4",
+  "soru_id": "K045"
+ },
+ "X123": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E028"
+ },
+ "X124": {
+  "model": "deepseek-flash",
+  "soru_id": "E010"
+ },
+ "X125": {
+  "model": "deepseek-flash",
+  "soru_id": "K013"
+ },
+ "X126": {
+  "model": "deepseek-flash",
+  "soru_id": "E003"
+ },
+ "X127": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E005"
+ },
+ "X128": {
+  "model": "gemma4",
+  "soru_id": "E039"
+ },
+ "X129": {
+  "model": "gemma4",
+  "soru_id": "E019"
+ },
+ "X130": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K018"
+ },
+ "X131": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E039"
+ },
+ "X132": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K047"
+ },
+ "X133": {
+  "model": "deepseek-flash",
+  "soru_id": "E042"
+ },
+ "X134": {
+  "model": "deepseek-flash",
+  "soru_id": "K008"
+ },
+ "X135": {
+  "model": "gemma4",
+  "soru_id": "K024"
+ },
+ "X136": {
+  "model": "gemma4",
+  "soru_id": "E040"
+ },
+ "X137": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E007"
+ },
+ "X138": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K019"
+ },
+ "X139": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E009"
+ },
+ "X140": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K043"
+ },
+ "X141": {
+  "model": "gemma4",
+  "soru_id": "K026"
+ },
+ "X142": {
+  "model": "gemma4",
+  "soru_id": "K013"
+ },
+ "X143": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K028"
+ },
+ "X144": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K042"
+ },
+ "X145": {
+  "model": "gemma4",
+  "soru_id": "E018"
+ },
+ "X146": {
+  "model": "gemma4",
+  "soru_id": "K015"
+ },
+ "X147": {
+  "model": "gemma4",
+  "soru_id": "K040"
+ },
+ "X148": {
+  "model": "deepseek-flash",
+  "soru_id": "K033"
+ },
+ "X149": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K049"
+ },
+ "X150": {
+  "model": "deepseek-flash",
+  "soru_id": "E009"
+ },
+ "X151": {
+  "model": "deepseek-flash",
+  "soru_id": "K024"
+ },
+ "X152": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K014"
+ },
+ "X153": {
+  "model": "deepseek-flash",
+  "soru_id": "E044"
+ },
+ "X154": {
+  "model": "gemma4",
+  "soru_id": "K033"
+ },
+ "X155": {
+  "model": "deepseek-flash",
+  "soru_id": "E012"
+ },
+ "X156": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E010"
+ },
+ "X157": {
+  "model": "deepseek-flash",
+  "soru_id": "E025"
+ },
+ "X158": {
+  "model": "deepseek-flash",
+  "soru_id": "E029"
+ },
+ "X159": {
+  "model": "deepseek-flash",
+  "soru_id": "K014"
+ },
+ "X160": {
+  "model": "deepseek-flash",
+  "soru_id": "E018"
+ },
+ "X161": {
+  "model": "deepseek-flash",
+  "soru_id": "K006"
+ },
+ "X162": {
+  "model": "deepseek-flash",
+  "soru_id": "K021"
+ },
+ "X163": {
+  "model": "deepseek-flash",
+  "soru_id": "E017"
+ },
+ "X164": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E014"
+ },
+ "X165": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K025"
+ },
+ "X166": {
+  "model": "deepseek-flash",
+  "soru_id": "E034"
+ },
+ "X167": {
+  "model": "gemma4",
+  "soru_id": "E012"
+ },
+ "X168": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E017"
+ },
+ "X169": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K023"
+ },
+ "X170": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E022"
+ },
+ "X171": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E030"
+ },
+ "X172": {
+  "model": "deepseek-flash",
+  "soru_id": "K043"
+ },
+ "X173": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E048"
+ },
+ "X174": {
+  "model": "deepseek-flash",
+  "soru_id": "K012"
+ },
+ "X175": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E038"
+ },
+ "X176": {
+  "model": "gemma4",
+  "soru_id": "K009"
+ },
+ "X177": {
+  "model": "deepseek-flash",
+  "soru_id": "K045"
+ },
+ "X178": {
+  "model": "gemma4",
+  "soru_id": "E006"
+ },
+ "X179": {
+  "model": "deepseek-flash",
+  "soru_id": "E020"
+ },
+ "X180": {
+  "model": "deepseek-flash",
+  "soru_id": "K049"
+ },
+ "X181": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K037"
+ },
+ "X182": {
+  "model": "gemma4",
+  "soru_id": "K010"
+ },
+ "X183": {
+  "model": "gemma4",
+  "soru_id": "K004"
+ },
+ "X184": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E026"
+ },
+ "X185": {
+  "model": "deepseek-flash",
+  "soru_id": "E048"
+ },
+ "X186": {
+  "model": "deepseek-flash",
+  "soru_id": "K019"
+ },
+ "X187": {
+  "model": "gemma4",
+  "soru_id": "E029"
+ },
+ "X188": {
+  "model": "deepseek-flash",
+  "soru_id": "E015"
+ },
+ "X189": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E050"
+ },
+ "X190": {
+  "model": "gemma4",
+  "soru_id": "K039"
+ },
+ "X191": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E006"
+ },
+ "X192": {
+  "model": "deepseek-flash",
+  "soru_id": "E027"
+ },
+ "X193": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E027"
+ },
+ "X194": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K005"
+ },
+ "X195": {
+  "model": "gemma4",
+  "soru_id": "E010"
+ },
+ "X196": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E047"
+ },
+ "X197": {
+  "model": "gemma4",
+  "soru_id": "K002"
+ },
+ "X198": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K016"
+ },
+ "X199": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K013"
+ },
+ "X200": {
+  "model": "gemma4",
+  "soru_id": "K036"
+ },
+ "X201": {
+  "model": "deepseek-flash",
+  "soru_id": "K031"
+ },
+ "X202": {
+  "model": "gemma4",
+  "soru_id": "E049"
+ },
+ "X203": {
+  "model": "gemma4",
+  "soru_id": "E016"
+ },
+ "X204": {
+  "model": "deepseek-flash",
+  "soru_id": "E019"
+ },
+ "X205": {
+  "model": "gemma4",
+  "soru_id": "E047"
+ },
+ "X206": {
+  "model": "deepseek-flash",
+  "soru_id": "E030"
+ },
+ "X207": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K015"
+ },
+ "X208": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K010"
+ },
+ "X209": {
+  "model": "deepseek-flash",
+  "soru_id": "E014"
+ },
+ "X210": {
+  "model": "gemma4",
+  "soru_id": "K017"
+ },
+ "X211": {
+  "model": "deepseek-flash",
+  "soru_id": "K003"
+ },
+ "X212": {
+  "model": "deepseek-flash",
+  "soru_id": "E016"
+ },
+ "X213": {
+  "model": "deepseek-flash",
+  "soru_id": "K030"
+ },
+ "X214": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K036"
+ },
+ "X215": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E025"
+ },
+ "X216": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K035"
+ },
+ "X217": {
+  "model": "gemma4",
+  "soru_id": "E026"
+ },
+ "X218": {
+  "model": "gemma4",
+  "soru_id": "K016"
+ },
+ "X219": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K033"
+ },
+ "X220": {
+  "model": "deepseek-flash",
+  "soru_id": "E040"
+ },
+ "X221": {
+  "model": "deepseek-flash",
+  "soru_id": "K035"
+ },
+ "X222": {
+  "model": "gemma4",
+  "soru_id": "K044"
+ },
+ "X223": {
+  "model": "gemma4",
+  "soru_id": "E002"
+ },
+ "X224": {
+  "model": "gemma4",
+  "soru_id": "E008"
+ },
+ "X225": {
+  "model": "gemma4",
+  "soru_id": "K007"
+ },
+ "X226": {
+  "model": "deepseek-flash",
+  "soru_id": "K048"
+ },
+ "X227": {
+  "model": "deepseek-flash",
+  "soru_id": "E033"
+ },
+ "X228": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E024"
+ },
+ "X229": {
+  "model": "gemma4",
+  "soru_id": "E050"
+ },
+ "X230": {
+  "model": "deepseek-flash",
+  "soru_id": "K016"
+ },
+ "X231": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E031"
+ },
+ "X232": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K029"
+ },
+ "X233": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K004"
+ },
+ "X234": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E013"
+ },
+ "X235": {
+  "model": "deepseek-flash",
+  "soru_id": "E026"
+ },
+ "X236": {
+  "model": "gemma4",
+  "soru_id": "K022"
+ },
+ "X237": {
+  "model": "gemma4",
+  "soru_id": "E038"
+ },
+ "X238": {
+  "model": "gemma4",
+  "soru_id": "E027"
+ },
+ "X239": {
+  "model": "deepseek-flash",
+  "soru_id": "E039"
+ },
+ "X240": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E033"
+ },
+ "X241": {
+  "model": "deepseek-flash",
+  "soru_id": "E046"
+ },
+ "X242": {
+  "model": "deepseek-flash",
+  "soru_id": "E038"
+ },
+ "X243": {
+  "model": "gemma4",
+  "soru_id": "E045"
+ },
+ "X244": {
+  "model": "gemma4",
+  "soru_id": "K038"
+ },
+ "X245": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K012"
+ },
+ "X246": {
+  "model": "gemma4",
+  "soru_id": "K001"
+ },
+ "X247": {
+  "model": "deepseek-flash",
+  "soru_id": "E007"
+ },
+ "X248": {
+  "model": "gemma4",
+  "soru_id": "K008"
+ },
+ "X249": {
+  "model": "deepseek-flash",
+  "soru_id": "E001"
+ },
+ "X250": {
+  "model": "deepseek-flash",
+  "soru_id": "K017"
+ },
+ "X251": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K017"
+ },
+ "X252": {
+  "model": "gemma4",
+  "soru_id": "E021"
+ },
+ "X253": {
+  "model": "gemma4",
+  "soru_id": "E013"
+ },
+ "X254": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E043"
+ },
+ "X255": {
+  "model": "deepseek-flash",
+  "soru_id": "E013"
+ },
+ "X256": {
+  "model": "deepseek-flash",
+  "soru_id": "E004"
+ },
+ "X257": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K046"
+ },
+ "X258": {
+  "model": "gemma4",
+  "soru_id": "E041"
+ },
+ "X259": {
+  "model": "gemma4",
+  "soru_id": "E030"
+ },
+ "X260": {
+  "model": "deepseek-flash",
+  "soru_id": "K047"
+ },
+ "X261": {
+  "model": "gemma4",
+  "soru_id": "K046"
+ },
+ "X262": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K030"
+ },
+ "X263": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K009"
+ },
+ "X264": {
+  "model": "gemma4",
+  "soru_id": "K037"
+ },
+ "X265": {
+  "model": "deepseek-flash",
+  "soru_id": "K005"
+ },
+ "X266": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K044"
+ },
+ "X267": {
+  "model": "deepseek-flash",
+  "soru_id": "K018"
+ },
+ "X268": {
+  "model": "gemma4",
+  "soru_id": "E043"
+ },
+ "X269": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E018"
+ },
+ "X270": {
+  "model": "gemma4",
+  "soru_id": "K005"
+ },
+ "X271": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K040"
+ },
+ "X272": {
+  "model": "deepseek-flash",
+  "soru_id": "K009"
+ },
+ "X273": {
+  "model": "deepseek-flash",
+  "soru_id": "E041"
+ },
+ "X274": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E015"
+ },
+ "X275": {
+  "model": "gemma4",
+  "soru_id": "K012"
+ },
+ "X276": {
+  "model": "deepseek-flash",
+  "soru_id": "K042"
+ },
+ "X277": {
+  "model": "gemma4",
+  "soru_id": "K047"
+ },
+ "X278": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K007"
+ },
+ "X279": {
+  "model": "gemma4",
+  "soru_id": "K025"
+ },
+ "X280": {
+  "model": "gemma4",
+  "soru_id": "E003"
+ },
+ "X281": {
+  "model": "deepseek-flash",
+  "soru_id": "E028"
+ },
+ "X282": {
+  "model": "deepseek-flash",
+  "soru_id": "K020"
+ },
+ "X283": {
+  "model": "gemma4",
+  "soru_id": "E015"
+ },
+ "X284": {
+  "model": "gemma4",
+  "soru_id": "E033"
+ },
+ "X285": {
+  "model": "deepseek-flash",
+  "soru_id": "K007"
+ },
+ "X286": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K002"
+ },
+ "X287": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K039"
+ },
+ "X288": {
+  "model": "gemma4",
+  "soru_id": "K020"
+ },
+ "X289": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E020"
+ },
+ "X290": {
+  "model": "deepseek-flash",
+  "soru_id": "K015"
+ },
+ "X291": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K022"
+ },
+ "X292": {
+  "model": "deepseek-flash",
+  "soru_id": "E022"
+ },
+ "X293": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E042"
+ },
+ "X294": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "E037"
+ },
+ "X295": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K032"
+ },
+ "X296": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K050"
+ },
+ "X297": {
+  "model": "deepseek-flash",
+  "soru_id": "E024"
+ },
+ "X298": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K026"
+ },
+ "X299": {
+  "model": "deepseek-flash",
+  "soru_id": "E023"
+ },
+ "X300": {
+  "model": "gpt-6.1-terra",
+  "soru_id": "K024"
+ }
+}
