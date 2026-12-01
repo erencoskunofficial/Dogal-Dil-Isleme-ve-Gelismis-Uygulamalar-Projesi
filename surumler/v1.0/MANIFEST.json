@@ -1,0 +1,293 @@
+{
+  "surum": "v1.0",
+  "dondurma_zamani": "2026-12-01T22:56:53",
+  "kisiler": [
+    "eren",
+    "kenan"
+  ],
+  "soru_sayisi": {
+    "eren": 50,
+    "kenan": 50
+  },
+  "birim_sayisi": {
+    "eren": 329,
+    "kenan": 236
+  },
+  "dosyalar": [
+    {
+      "yol": "korpus/eren/pdf/5411_bankacilik_kanunu.pdf",
+      "sha256": "f2a95d806f9f8eeac2bbaf5260e1eee4a249c894fdd202515d95f08dbede67fd",
+      "bayt": 893561
+    },
+    {
+      "yol": "korpus/eren/pdf/bddk_bilgi_sistemleri.pdf",
+      "sha256": "efd4ff4f5a77d88dd3688b84b80c89588e5b71f7ae485837b35f1b03953016fe",
+      "bayt": 173654
+    },
+    {
+      "yol": "korpus/eren/pdf/bddk_borc_yapilandirma_11366.pdf",
+      "sha256": "1ee0461149b0ac0779e830b63835c1412ca7196393d4bc6bd8685c6b4c0b73c8",
+      "bayt": 93035
+    },
+    {
+      "yol": "korpus/eren/pdf/bddk_kredi_yonetmeligi.pdf",
+      "sha256": "aa594b1452726d6581fa056768f7a89d422d8a29bff693936030290544605353",
+      "bayt": 494812
+    },
+    {
+      "yol": "korpus/eren/pdf/bddk_mevduat_yonetmeligi.pdf",
+      "sha256": "93c77bfced2ab7408ccfc666294b3d0f28137e8ba21c3c6bd81e2d9ff83b97fb",
+      "bayt": 627603
+    },
+    {
+      "yol": "korpus/eren/pdf/tcmb_tuketici_ucretleri.pdf",
+      "sha256": "656b4950e77423e626eae34092dbf194b67b49c5f472ea0e5a43c0fa3d7d2ae7",
+      "bayt": 636748
+    },
+    {
+      "yol": "korpus/eren/ek/tcmb_tuketici_ucretleri_ek1.docx",
+      "sha256": "fd0b976d88f7c5148dfde077c9219fc3d7e10b46712eac8581c1d4341131ff9b",
+      "bayt": 12359
+    },
+    {
+      "yol": "korpus/eren/metin/5411_bankacilik_kanunu.dipnotlar.json",
+      "sha256": "026fe653969c8b5718930c9b531d7e389d568f9edfa7a72b1f4f200044d5dc88",
+      "bayt": 24678
+    },
+    {
+      "yol": "korpus/eren/metin/5411_bankacilik_kanunu.txt",
+      "sha256": "08ef6744ddc6d1e28cbb32392f075bc99a1c2773749c02bd28929bf5e2781edd",
+      "bayt": 334096
+    },
+    {
+      "yol": "korpus/eren/metin/bddk_bilgi_sistemleri.dipnotlar.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bayt": 2
+    },
+    {
+      "yol": "korpus/eren/metin/bddk_bilgi_sistemleri.txt",
+      "sha256": "13d7193b0eb837c9a29721418270db48b12188b95838f8ed728cab675540ad65",
+      "bayt": 137889
+    },
+    {
+      "yol": "korpus/eren/metin/bddk_borc_yapilandirma_11366.dipnotlar.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bayt": 2
+    },
+    {
+      "yol": "korpus/eren/metin/bddk_borc_yapilandirma_11366.txt",
+      "sha256": "ad3c884600d7ade3551628fcb4a34adf112278f57f68983ed252c43039440584",
+      "bayt": 2229
+    },
+    {
+      "yol": "korpus/eren/metin/bddk_kredi_yonetmeligi.dipnotlar.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bayt": 2
+    },
+    {
+      "yol": "korpus/eren/metin/bddk_kredi_yonetmeligi.txt",
+      "sha256": "aa6d2ed708d54f298ca1338b32e268b8b717d1194cd36e3de91af8755b2f59d1",
+      "bayt": 28688
+    },
+    {
+      "yol": "korpus/eren/metin/bddk_mevduat_yonetmeligi.dipnotlar.json",
+      "sha256": "cf9641bc727051bfe798c9383085c1e382703ab56e57550166d370ebd1b106d5",
+      "bayt": 389
+    },
+    {
+      "yol": "korpus/eren/metin/bddk_mevduat_yonetmeligi.txt",
+      "sha256": "5c6e1c28b756a3e3fc5af03d37ee6093ce91c4f0a1ef21655126fb7afcbac796",
+      "bayt": 21175
+    },
+    {
+      "yol": "korpus/eren/metin/tcmb_tuketici_ucretleri.dipnotlar.json",
+      "sha256": "6b1b7371044eb14682024c03c09cdb75e2fe19d82aab27090d032823c009a4cc",
+      "bayt": 842
+    },
+    {
+      "yol": "korpus/eren/metin/tcmb_tuketici_ucretleri.txt",
+      "sha256": "c06785b18ac9ee09791f3be2e064e3a03f8f7fd0b52899a31ac6c59f12f6f83e",
+      "bayt": 24843
+    },
+    {
+      "yol": "korpus/eren/metin/tcmb_tuketici_ucretleri_ek1.dipnotlar.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bayt": 2
+    },
+    {
+      "yol": "korpus/eren/metin/tcmb_tuketici_ucretleri_ek1.txt",
+      "sha256": "e5f2eaf9dc3fa394176b0b456ba51d275af64dcffad003d1f1bbd2f2b9a1293e",
+      "bayt": 834
+    },
+    {
+      "yol": "korpus/eren/belgeler.json",
+      "sha256": "0092302228b266477600401be93c075b74405619f117e7070a9e49f02c18133c",
+      "bayt": 12333
+    },
+    {
+      "yol": "korpus/eren/maddeler.jsonl",
+      "sha256": "232939115c354e9ba721f579b7dd1ffcd7b873374210c625928d7e9a8c41e473",
+      "bayt": 1657541
+    },
+    {
+      "yol": "korpus/eren/istatistik.json",
+      "sha256": "ac219055ec9ce2ef7fa97bcd47038b3f0cce0b6e6397192852ece1fc690e84a4",
+      "bayt": 12504
+    },
+    {
+      "yol": "korpus/eren/istatistik.md",
+      "sha256": "4deb6cfcb04b3abe2e2ccec3d5839ef0137e778cb4609e75acef22f03e5f219b",
+      "bayt": 7273
+    },
+    {
+      "yol": "korpus/eren/dogrulama_raporu.md",
+      "sha256": "643af9ee14b58945db67b638f136caa9f4274c2dcc8382bca732207dec20fdc4",
+      "bayt": 6226
+    },
+    {
+      "yol": "testseti/eren_sorular.jsonl",
+      "sha256": "601d7845bd1b261e606f75c3a92f56b14a39f5bde66e4bcc0677e9765696e3df",
+      "bayt": 92244
+    },
+    {
+      "yol": "testseti/eren_kalite_raporu.md",
+      "sha256": "bcdd04429caa4043380adde41da33bd1c9956feb0f7a3c23fb5f92cfef17cd0c",
+      "bayt": 1139
+    },
+    {
+      "yol": "korpus/kenan/pdf/5464_banka_kartlari_kanunu.pdf",
+      "sha256": "3a682fdc406fed65808dbb40334346065bd5f17e81bddf6078d3251d83d984ed",
+      "bayt": 444107
+    },
+    {
+      "yol": "korpus/kenan/pdf/6698_kvkk_kanunu.pdf",
+      "sha256": "1ad27253b0068d4c3d991b92b68c6bc1104439430160f4350a3f04fbb211f2b5",
+      "bayt": 465042
+    },
+    {
+      "yol": "korpus/kenan/pdf/bddk_asgari_odeme_11605.pdf",
+      "sha256": "c5411440afd0806671ca51fe43d5d8e49b7e9c9b1d93346fa9aed78fd78dfd34",
+      "bayt": 144162
+    },
+    {
+      "yol": "korpus/kenan/pdf/bddk_kart_yonetmeligi.pdf",
+      "sha256": "53f4e830dd9c421558cfa785104a19cc5ef7b513f6cf0f013ff5a8090a7f6344",
+      "bayt": 167837
+    },
+    {
+      "yol": "korpus/kenan/pdf/masak_tedbirler_yonetmeligi.pdf",
+      "sha256": "6410abe9724e3f2e3ba4c427d85d2c980a528526a16e5d71869c384f80cf71f6",
+      "bayt": 466644
+    },
+    {
+      "yol": "korpus/kenan/pdf/tcmb_azami_faiz_tebligi.pdf",
+      "sha256": "de3a8e1ffeeb8128c5da4fa11a20906cb7272420e4a56dc01ae7dcb433d32e0a",
+      "bayt": 157055
+    },
+    {
+      "yol": "korpus/kenan/metin/5464_banka_kartlari_kanunu.dipnotlar.json",
+      "sha256": "7379e9fe14df90396916ff1302309099bb66f5ad67b9e17b1a644dd14307a5d1",
+      "bayt": 2384
+    },
+    {
+      "yol": "korpus/kenan/metin/5464_banka_kartlari_kanunu.txt",
+      "sha256": "419308825040563096d3a91f60f171a38d22e1d49959b5f2ebf5f3ab13513f46",
+      "bayt": 50836
+    },
+    {
+      "yol": "korpus/kenan/metin/6698_kvkk_kanunu.dipnotlar.json",
+      "sha256": "a811407010807fb9c04f9c2ceaad5fd79b7dfb244d2cd73770be266018ceb8bf",
+      "bayt": 2179
+    },
+    {
+      "yol": "korpus/kenan/metin/6698_kvkk_kanunu.txt",
+      "sha256": "ed6d8397c159d6c1e4a203bd5e5f8527442cf157c2b425ca38b0930f8af85c30",
+      "bayt": 51980
+    },
+    {
+      "yol": "korpus/kenan/metin/bddk_asgari_odeme_11605.dipnotlar.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bayt": 2
+    },
+    {
+      "yol": "korpus/kenan/metin/bddk_asgari_odeme_11605.txt",
+      "sha256": "617290b454aaf64bf1880fe5e2aaf23312a8d7c313b18f2c2056b517196c15e5",
+      "bayt": 933
+    },
+    {
+      "yol": "korpus/kenan/metin/bddk_kart_yonetmeligi.dipnotlar.json",
+      "sha256": "9d8f8306022d0274025e7a26c926390542ce7081b9579c7644df1193914cc836",
+      "bayt": 1550
+    },
+    {
+      "yol": "korpus/kenan/metin/bddk_kart_yonetmeligi.txt",
+      "sha256": "99eff37588f224614907e77442283adab701faa7f8de65fd4043786a684ea1ca",
+      "bayt": 88482
+    },
+    {
+      "yol": "korpus/kenan/metin/masak_tedbirler_yonetmeligi.dipnotlar.json",
+      "sha256": "4aaa4aac2df61ffc4e0af732351460f69cb08e4f11efbb0ba8d3231a5c96bf3b",
+      "bayt": 327
+    },
+    {
+      "yol": "korpus/kenan/metin/masak_tedbirler_yonetmeligi.txt",
+      "sha256": "c9642ab205619da6e58e1a5158d4e3e5d79248e1debcf1d06fd6cc203197bcd1",
+      "bayt": 103641
+    },
+    {
+      "yol": "korpus/kenan/metin/tcmb_azami_faiz_tebligi.dipnotlar.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "bayt": 2
+    },
+    {
+      "yol": "korpus/kenan/metin/tcmb_azami_faiz_tebligi.txt",
+      "sha256": "ffc49f1a0e1faeda2d70896d2f1222d73f040fb826062bee93526c33c0e45059",
+      "bayt": 10338
+    },
+    {
+      "yol": "korpus/kenan/belgeler.json",
+      "sha256": "e0d3690c36cfe9c727ad9f1141d5781ad6b15189746695305babb9374c8a638a",
+      "bayt": 7658
+    },
+    {
+      "yol": "korpus/kenan/maddeler.jsonl",
+      "sha256": "6ead14604bec2719d37881be2a0ec11109bd2239ed1502d357840f36bcae622b",
+      "bayt": 1006638
+    },
+    {
+      "yol": "korpus/kenan/istatistik.json",
+      "sha256": "4766b1af4e33803c296a27f4bd3ba11056abec45aeb6f89a31ab63c6ca367d0c",
+      "bayt": 11397
+    },
+    {
+      "yol": "korpus/kenan/istatistik.md",
+      "sha256": "884d44053430f5b5251694be6d8ab235bea559a237b73c34ffe11be49daa562f",
+      "bayt": 6738
+    },
+    {
+      "yol": "korpus/kenan/dogrulama_raporu.md",
+      "sha256": "1facdb33956a290f32d4bda107b55b6a6cf71f6250afe9a421f82921e4f3be09",
+      "bayt": 5638
+    },
+    {
+      "yol": "testseti/kenan_sorular.jsonl",
+      "sha256": "e323691b3add7a38ce02035c8ce5d55542297a9b29f7d4efc7c8f56396011108",
+      "bayt": 83998
+    },
+    {
+      "yol": "testseti/kenan_kalite_raporu.md",
+      "sha256": "61f2fdc371a481fbf879c421933c221e29c8c8411081da353a1a213306759952",
+      "bayt": 1169
+    },
+    {
+      "yol": "korpus/SEMA.md",
+      "sha256": "f58b5cb8aefdb78eeb843f9aece050f9b45cea9e50f6b5b2a4014686b609b0e4",
+      "bayt": 10622
+    },
+    {
+      "yol": "testseti/SORU_TASARIMI.md",
+      "sha256": "eec5620f8db216d6877f6e6b0d43033feb9c502a585af839d968b82634707282",
+      "bayt": 3830
+    }
+  ]
+}

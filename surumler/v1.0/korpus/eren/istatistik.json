@@ -1,0 +1,508 @@
+{
+ "kisi": "eren",
+ "belgeler": [
+  {
+   "belge_id": "5411_bankacilik_kanunu",
+   "sayfa": 119,
+   "bolumleme": "madde",
+   "birim_sayisi": 214,
+   "birim_turleri": {
+    "giris": 1,
+    "madde": 173,
+    "ek": 1,
+    "gecici": 35,
+    "ek_bolum": 4
+   },
+   "madde_sayisi_toplam": 209,
+   "madde_normal": 173,
+   "madde_gecici": 35,
+   "madde_ek": 1,
+   "madde_mukerrer": 0,
+   "madde_mulga": 3,
+   "madde_disi_birim": {
+    "giris": 1,
+    "ek_bolum": 4
+   },
+   "fikra_sayisi": 665,
+   "bent_sayisi": 223,
+   "dipnot_sayisi": 72,
+   "kelime_sayisi": 40192,
+   "karakter_sayisi": 304870,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 181.8,
+    "medyan": 123.0,
+    "maks": 2409,
+    "min": 9
+   },
+   "en_uzun_3_madde": [
+    {
+     "birim_id": "5411_bankacilik_kanunu#md134",
+     "baslik": "Fonun alacaklarının tahsiline ilişkin diğer yetkiler",
+     "kelime": 2409
+    },
+    {
+     "birim_id": "5411_bankacilik_kanunu#gecici32",
+     "baslik": null,
+     "kelime": 1032
+    },
+    {
+     "birim_id": "5411_bankacilik_kanunu#md73",
+     "baslik": "Sırların saklanması",
+     "kelime": 812
+    }
+   ],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 70,
+    "tablo_sayisi": 9,
+    "web_artifakt_silinen": 0,
+    "devam_paragrafi_birlestirilen": 17,
+    "duzen": {
+     "govde_punto": 12.0,
+     "sol_kenar": 71,
+     "girinti": 106,
+     "girintili_belge": true,
+     "sag_kenar": 528,
+     "girinti_goreli": 35,
+     "sayfa_sol_kenarlari": [
+      71,
+      72,
+      74,
+      82,
+      85
+     ]
+    },
+    "pdf_sha256": "f2a95d806f9f8eeac2bbaf5260e1eee4a249c894fdd202515d95f08dbede67fd"
+   },
+   "pdf": "5411_bankacilik_kanunu.pdf",
+   "kaynak_dosya": "pdf/5411_bankacilik_kanunu.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "bddk_bilgi_sistemleri",
+   "sayfa": 16,
+   "bolumleme": "madde",
+   "birim_sayisi": 49,
+   "birim_turleri": {
+    "giris": 1,
+    "madde": 47,
+    "ek_bolum": 1
+   },
+   "madde_sayisi_toplam": 47,
+   "madde_normal": 47,
+   "madde_gecici": 0,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "giris": 1,
+    "ek_bolum": 1
+   },
+   "fikra_sayisi": 229,
+   "bent_sayisi": 166,
+   "dipnot_sayisi": 0,
+   "kelime_sayisi": 15446,
+   "karakter_sayisi": 125949,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 321.4,
+    "medyan": 257.0,
+    "maks": 1099,
+    "min": 14
+   },
+   "en_uzun_3_madde": [
+    {
+     "birim_id": "bddk_bilgi_sistemleri#md29",
+     "baslik": "Dış hizmet alımı sürecinin yönetimi",
+     "kelime": 1099
+    },
+    {
+     "birim_id": "bddk_bilgi_sistemleri#md3",
+     "baslik": "Tanımlar ve kısaltmalar",
+     "kelime": 1080
+    },
+    {
+     "birim_id": "bddk_bilgi_sistemleri#md11",
+     "baslik": "Kimlik ve erişim yönetimi",
+     "kelime": 948
+    }
+   ],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 0,
+    "tablo_sayisi": 1,
+    "web_artifakt_silinen": 0,
+    "devam_paragrafi_birlestirilen": 6,
+    "duzen": {
+     "govde_punto": 10.0,
+     "sol_kenar": 33,
+     "girinti": 56,
+     "girintili_belge": true,
+     "sag_kenar": 563,
+     "girinti_goreli": 23,
+     "sayfa_sol_kenarlari": [
+      33
+     ]
+    },
+    "pdf_sha256": "efd4ff4f5a77d88dd3688b84b80c89588e5b71f7ae485837b35f1b03953016fe"
+   },
+   "pdf": "bddk_bilgi_sistemleri.pdf",
+   "kaynak_dosya": "pdf/bddk_bilgi_sistemleri.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "bddk_borc_yapilandirma_11366",
+   "sayfa": 1,
+   "bolumleme": "yedek_numarali_paragraf",
+   "birim_sayisi": 4,
+   "birim_turleri": {
+    "giris": 1,
+    "paragraf": 3
+   },
+   "madde_sayisi_toplam": 0,
+   "madde_normal": 0,
+   "madde_gecici": 0,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "giris": 1,
+    "paragraf": 3
+   },
+   "fikra_sayisi": 0,
+   "bent_sayisi": 0,
+   "dipnot_sayisi": 0,
+   "kelime_sayisi": 256,
+   "karakter_sayisi": 2049,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 0,
+    "medyan": 0.0,
+    "maks": 0,
+    "min": 0
+   },
+   "en_uzun_3_madde": [],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 0,
+    "tablo_sayisi": 0,
+    "web_artifakt_silinen": 0,
+    "devam_paragrafi_birlestirilen": 1,
+    "duzen": {
+     "govde_punto": 12.0,
+     "sol_kenar": 71,
+     "girinti": 106,
+     "girintili_belge": true,
+     "sag_kenar": 545,
+     "girinti_goreli": 36,
+     "sayfa_sol_kenarlari": [
+      70
+     ]
+    },
+    "pdf_sha256": "1ee0461149b0ac0779e830b63835c1412ca7196393d4bc6bd8685c6b4c0b73c8"
+   },
+   "pdf": "bddk_borc_yapilandirma_11366.pdf",
+   "kaynak_dosya": "pdf/bddk_borc_yapilandirma_11366.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "bddk_kredi_yonetmeligi",
+   "sayfa": 8,
+   "bolumleme": "madde",
+   "birim_sayisi": 21,
+   "birim_turleri": {
+    "giris": 1,
+    "madde": 20
+   },
+   "madde_sayisi_toplam": 20,
+   "madde_normal": 20,
+   "madde_gecici": 0,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "giris": 1
+   },
+   "fikra_sayisi": 65,
+   "bent_sayisi": 43,
+   "dipnot_sayisi": 0,
+   "kelime_sayisi": 3296,
+   "karakter_sayisi": 26266,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 157.2,
+    "medyan": 95.0,
+    "maks": 553,
+    "min": 11
+   },
+   "en_uzun_3_madde": [
+    {
+     "birim_id": "bddk_kredi_yonetmeligi#md9",
+     "baslik": "Bankalarca alınması zorunlu olan ilave belgeler",
+     "kelime": 553
+    },
+    {
+     "birim_id": "bddk_kredi_yonetmeligi#md16",
+     "baslik": "Katılım bankalarının fon kullandırma yöntemleri",
+     "kelime": 528
+    },
+    {
+     "birim_id": "bddk_kredi_yonetmeligi#md4",
+     "baslik": "Kredi açma yetkisinin devri ve bankanın dâhil olduğu risk grubu ve mensuplar ile ilişkiler",
+     "kelime": 440
+    }
+   ],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 0,
+    "tablo_sayisi": 0,
+    "web_artifakt_silinen": 1,
+    "devam_paragrafi_birlestirilen": 5,
+    "duzen": {
+     "govde_punto": 11.0,
+     "sol_kenar": 83,
+     "girinti": 112,
+     "girintili_belge": true,
+     "sag_kenar": 515,
+     "girinti_goreli": 29,
+     "sayfa_sol_kenarlari": [
+      83
+     ]
+    },
+    "pdf_sha256": "aa594b1452726d6581fa056768f7a89d422d8a29bff693936030290544605353"
+   },
+   "pdf": "bddk_kredi_yonetmeligi.pdf",
+   "kaynak_dosya": "pdf/bddk_kredi_yonetmeligi.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "bddk_mevduat_yonetmeligi",
+   "sayfa": 6,
+   "bolumleme": "madde",
+   "birim_sayisi": 15,
+   "birim_turleri": {
+    "giris": 1,
+    "madde": 11,
+    "gecici": 2,
+    "ek_bolum": 1
+   },
+   "madde_sayisi_toplam": 13,
+   "madde_normal": 11,
+   "madde_gecici": 2,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 1,
+   "madde_disi_birim": {
+    "giris": 1,
+    "ek_bolum": 1
+   },
+   "fikra_sayisi": 32,
+   "bent_sayisi": 23,
+   "dipnot_sayisi": 2,
+   "kelime_sayisi": 2468,
+   "karakter_sayisi": 19247,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 186.7,
+    "medyan": 73.5,
+    "maks": 592,
+    "min": 11
+   },
+   "en_uzun_3_madde": [
+    {
+     "birim_id": "bddk_mevduat_yonetmeligi#md6",
+     "baslik": "Katılım fonlarına ilişkin genel koşullar",
+     "kelime": 592
+    },
+    {
+     "birim_id": "bddk_mevduat_yonetmeligi#md4",
+     "baslik": "Mevduat ve katılım fonu kabulü",
+     "kelime": 461
+    },
+    {
+     "birim_id": "bddk_mevduat_yonetmeligi#md8",
+     "baslik": "Zamanaşımına uğrayan mevduat, katılım fonu, emanet ve alacaklar",
+     "kelime": 400
+    }
+   ],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 0,
+    "tablo_sayisi": 2,
+    "web_artifakt_silinen": 2,
+    "devam_paragrafi_birlestirilen": 1,
+    "duzen": {
+     "govde_punto": 11.0,
+     "sol_kenar": 71,
+     "girinti": 83,
+     "girintili_belge": true,
+     "sag_kenar": 527,
+     "girinti_goreli": 27,
+     "sayfa_sol_kenarlari": [
+      71,
+      83,
+      106
+     ]
+    },
+    "pdf_sha256": "93c77bfced2ab7408ccfc666294b3d0f28137e8ba21c3c6bd81e2d9ff83b97fb"
+   },
+   "pdf": "bddk_mevduat_yonetmeligi.pdf",
+   "kaynak_dosya": "pdf/bddk_mevduat_yonetmeligi.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "tcmb_tuketici_ucretleri",
+   "sayfa": 6,
+   "bolumleme": "madde",
+   "birim_sayisi": 20,
+   "birim_turleri": {
+    "giris": 1,
+    "madde": 17,
+    "gecici": 1,
+    "ek_bolum": 1
+   },
+   "madde_sayisi_toplam": 18,
+   "madde_normal": 17,
+   "madde_gecici": 1,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "giris": 1,
+    "ek_bolum": 1
+   },
+   "fikra_sayisi": 54,
+   "bent_sayisi": 16,
+   "dipnot_sayisi": 4,
+   "kelime_sayisi": 2857,
+   "karakter_sayisi": 22580,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 147.4,
+    "medyan": 123.0,
+    "maks": 373,
+    "min": 10
+   },
+   "en_uzun_3_madde": [
+    {
+     "birim_id": "tcmb_tuketici_ucretleri#md11",
+     "baslik": "Banka ve kredi kartı ücretleri",
+     "kelime": 373
+    },
+    {
+     "birim_id": "tcmb_tuketici_ucretleri#md12",
+     "baslik": "Para ve kıymetli maden transfer işlemleri",
+     "kelime": 315
+    },
+    {
+     "birim_id": "tcmb_tuketici_ucretleri#md9",
+     "baslik": "Bilgilendirme",
+     "kelime": 298
+    }
+   ],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 0,
+    "tablo_sayisi": 1,
+    "web_artifakt_silinen": 2,
+    "devam_paragrafi_birlestirilen": 1,
+    "duzen": {
+     "govde_punto": 11.0,
+     "sol_kenar": 71,
+     "girinti": 99,
+     "girintili_belge": true,
+     "sag_kenar": 527,
+     "girinti_goreli": 28,
+     "sayfa_sol_kenarlari": [
+      71
+     ]
+    },
+    "pdf_sha256": "656b4950e77423e626eae34092dbf194b67b49c5f472ea0e5a43c0fa3d7d2ae7"
+   },
+   "pdf": "tcmb_tuketici_ucretleri.pdf",
+   "kaynak_dosya": "pdf/tcmb_tuketici_ucretleri.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "tcmb_tuketici_ucretleri_ek1",
+   "sayfa": 1,
+   "bolumleme": "ek_kalem",
+   "birim_sayisi": 6,
+   "birim_turleri": {
+    "giris": 1,
+    "ek_kalem": 5
+   },
+   "madde_sayisi_toplam": 0,
+   "madde_normal": 0,
+   "madde_gecici": 0,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "giris": 1,
+    "ek_kalem": 5
+   },
+   "fikra_sayisi": 17,
+   "bent_sayisi": 0,
+   "dipnot_sayisi": 0,
+   "kelime_sayisi": 103,
+   "karakter_sayisi": 735,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 0,
+    "medyan": 0.0,
+    "maks": 0,
+    "min": 0
+   },
+   "en_uzun_3_madde": [],
+   "temizlik": {
+    "kaynak": "docx (sayfa bilgisi yok; tum birimler sayfa 1)",
+    "pdf_sha256": null,
+    "kaynak_sha256": "fd0b976d88f7c5148dfde077c9219fc3d7e10b46712eac8581c1d4341131ff9b"
+   },
+   "pdf": null,
+   "kaynak_dosya": "ek/tcmb_tuketici_ucretleri_ek1.docx",
+   "kaynak_turu": "docx"
+  }
+ ],
+ "toplam": {
+  "sayfa": 157,
+  "birim_sayisi": 329,
+  "madde_sayisi_toplam": 307,
+  "madde_normal": 268,
+  "madde_gecici": 38,
+  "madde_ek": 1,
+  "madde_mukerrer": 0,
+  "madde_mulga": 4,
+  "fikra_sayisi": 1062,
+  "bent_sayisi": 471,
+  "dipnot_sayisi": 78,
+  "kelime_sayisi": 64618,
+  "karakter_sayisi": 501696,
+  "belge_sayisi": 7,
+  "madde_disi_birim": {
+   "giris": 7,
+   "ek_bolum": 7,
+   "paragraf": 3,
+   "ek_kalem": 5
+  },
+  "madde_uzunlugu_kelime": {
+   "ortalama": 200.0,
+   "medyan": 135.0,
+   "maks": 2409
+  }
+ }
+}

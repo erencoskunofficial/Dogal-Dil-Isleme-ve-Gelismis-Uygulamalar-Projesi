@@ -1,0 +1,468 @@
+{
+ "kisi": "kenan",
+ "belgeler": [
+  {
+   "belge_id": "5464_banka_kartlari_kanunu",
+   "sayfa": 19,
+   "bolumleme": "madde",
+   "birim_sayisi": 57,
+   "birim_turleri": {
+    "giris": 1,
+    "madde": 50,
+    "gecici": 5,
+    "ek_bolum": 1
+   },
+   "madde_sayisi_toplam": 55,
+   "madde_normal": 50,
+   "madde_gecici": 5,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "giris": 1,
+    "ek_bolum": 1
+   },
+   "fikra_sayisi": 127,
+   "bent_sayisi": 36,
+   "dipnot_sayisi": 7,
+   "kelime_sayisi": 6147,
+   "karakter_sayisi": 46255,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 105.9,
+    "medyan": 74.0,
+    "maks": 529,
+    "min": 9
+   },
+   "en_uzun_3_madde": [
+    {
+     "birim_id": "5464_banka_kartlari_kanunu#gecici5",
+     "baslik": null,
+     "kelime": 529
+    },
+    {
+     "birim_id": "5464_banka_kartlari_kanunu#md3",
+     "baslik": "Tanımlar",
+     "kelime": 367
+    },
+    {
+     "birim_id": "5464_banka_kartlari_kanunu#md24",
+     "baslik": "Sözleşme şartları",
+     "kelime": 306
+    }
+   ],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 7,
+    "tablo_sayisi": 1,
+    "web_artifakt_silinen": 0,
+    "devam_paragrafi_birlestirilen": 4,
+    "duzen": {
+     "govde_punto": 12.0,
+     "sol_kenar": 71,
+     "girinti": 106,
+     "girintili_belge": true,
+     "sag_kenar": 528,
+     "girinti_goreli": 35,
+     "sayfa_sol_kenarlari": [
+      71,
+      76
+     ]
+    },
+    "pdf_sha256": "3a682fdc406fed65808dbb40334346065bd5f17e81bddf6078d3251d83d984ed"
+   },
+   "pdf": "5464_banka_kartlari_kanunu.pdf",
+   "kaynak_dosya": "pdf/5464_banka_kartlari_kanunu.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "6698_kvkk_kanunu",
+   "sayfa": 21,
+   "bolumleme": "madde",
+   "birim_sayisi": 39,
+   "birim_turleri": {
+    "giris": 1,
+    "madde": 33,
+    "gecici": 3,
+    "ek_bolum": 2
+   },
+   "madde_sayisi_toplam": 36,
+   "madde_normal": 33,
+   "madde_gecici": 3,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "giris": 1,
+    "ek_bolum": 2
+   },
+   "fikra_sayisi": 121,
+   "bent_sayisi": 156,
+   "dipnot_sayisi": 8,
+   "kelime_sayisi": 6283,
+   "karakter_sayisi": 47327,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 159.9,
+    "medyan": 110.5,
+    "maks": 809,
+    "min": 9
+   },
+   "en_uzun_3_madde": [
+    {
+     "birim_id": "6698_kvkk_kanunu#md21",
+     "baslik": "Kişisel Verileri Koruma Kurulu",
+     "kelime": 809
+    },
+    {
+     "birim_id": "6698_kvkk_kanunu#md9",
+     "baslik": "Kişisel verilerin yurt dışına aktarılması",
+     "kelime": 667
+    },
+    {
+     "birim_id": "6698_kvkk_kanunu#md27",
+     "baslik": "Personele ve özlük haklarına ilişkin hükümler",
+     "kelime": 497
+    }
+   ],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 1,
+    "dipnot_ref_ayiklanan": 9,
+    "tablo_sayisi": 2,
+    "web_artifakt_silinen": 0,
+    "devam_paragrafi_birlestirilen": 9,
+    "duzen": {
+     "govde_punto": 12.0,
+     "sol_kenar": 71,
+     "girinti": 106,
+     "girintili_belge": true,
+     "sag_kenar": 528,
+     "girinti_goreli": 35,
+     "sayfa_sol_kenarlari": [
+      71,
+      73,
+      78
+     ]
+    },
+    "pdf_sha256": "1ad27253b0068d4c3d991b92b68c6bc1104439430160f4350a3f04fbb211f2b5"
+   },
+   "pdf": "6698_kvkk_kanunu.pdf",
+   "kaynak_dosya": "pdf/6698_kvkk_kanunu.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "bddk_asgari_odeme_11605",
+   "sayfa": 1,
+   "bolumleme": "yedek_paragraf",
+   "birim_sayisi": 6,
+   "birim_turleri": {
+    "paragraf": 6
+   },
+   "madde_sayisi_toplam": 0,
+   "madde_normal": 0,
+   "madde_gecici": 0,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "paragraf": 6
+   },
+   "fikra_sayisi": 0,
+   "bent_sayisi": 0,
+   "dipnot_sayisi": 0,
+   "kelime_sayisi": 114,
+   "karakter_sayisi": 848,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 0,
+    "medyan": 0.0,
+    "maks": 0,
+    "min": 0
+   },
+   "en_uzun_3_madde": [],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 0,
+    "tablo_sayisi": 0,
+    "web_artifakt_silinen": 0,
+    "devam_paragrafi_birlestirilen": 1,
+    "duzen": {
+     "govde_punto": 12.0,
+     "sol_kenar": 69,
+     "girinti": 105,
+     "girintili_belge": true,
+     "sag_kenar": 529,
+     "girinti_goreli": 36,
+     "sayfa_sol_kenarlari": [
+      69
+     ]
+    },
+    "pdf_sha256": "c5411440afd0806671ca51fe43d5d8e49b7e9c9b1d93346fa9aed78fd78dfd34"
+   },
+   "pdf": "bddk_asgari_odeme_11605.pdf",
+   "kaynak_dosya": "pdf/bddk_asgari_odeme_11605.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "bddk_kart_yonetmeligi",
+   "sayfa": 17,
+   "bolumleme": "madde",
+   "birim_sayisi": 50,
+   "birim_turleri": {
+    "giris": 1,
+    "madde": 36,
+    "gecici": 2,
+    "ek_bolum": 11
+   },
+   "madde_sayisi_toplam": 38,
+   "madde_normal": 36,
+   "madde_gecici": 2,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "giris": 1,
+    "ek_bolum": 11
+   },
+   "fikra_sayisi": 121,
+   "bent_sayisi": 156,
+   "dipnot_sayisi": 6,
+   "kelime_sayisi": 10614,
+   "karakter_sayisi": 80596,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 236.1,
+    "medyan": 172.5,
+    "maks": 1029,
+    "min": 14
+   },
+   "en_uzun_3_madde": [
+    {
+     "birim_id": "bddk_kart_yonetmeligi#md17",
+     "baslik": "Sözleşme şartları",
+     "kelime": 1029
+    },
+    {
+     "birim_id": "bddk_kart_yonetmeligi#md27-A",
+     "baslik": "Teknik altyapıya ilişkin hususlar",
+     "kelime": 841
+    },
+    {
+     "birim_id": "bddk_kart_yonetmeligi#md12",
+     "baslik": "Ana sözleşme değişiklikleri ile pay edinim ve devirleri",
+     "kelime": 767
+    }
+   ],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 12,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 0,
+    "tablo_sayisi": 11,
+    "web_artifakt_silinen": 1,
+    "devam_paragrafi_birlestirilen": 14,
+    "duzen": {
+     "govde_punto": 10.0,
+     "sol_kenar": 33,
+     "girinti": 56,
+     "girintili_belge": true,
+     "sag_kenar": 563,
+     "girinti_goreli": 23,
+     "sayfa_sol_kenarlari": [
+      33,
+      87,
+      111,
+      119
+     ]
+    },
+    "pdf_sha256": "53f4e830dd9c421558cfa785104a19cc5ef7b513f6cf0f013ff5a8090a7f6344"
+   },
+   "pdf": "bddk_kart_yonetmeligi.pdf",
+   "kaynak_dosya": "pdf/bddk_kart_yonetmeligi.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "masak_tedbirler_yonetmeligi",
+   "sayfa": 26,
+   "bolumleme": "madde",
+   "birim_sayisi": 64,
+   "birim_turleri": {
+    "giris": 1,
+    "madde": 58,
+    "gecici": 4,
+    "ek_bolum": 1
+   },
+   "madde_sayisi_toplam": 62,
+   "madde_normal": 58,
+   "madde_gecici": 4,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "giris": 1,
+    "ek_bolum": 1
+   },
+   "fikra_sayisi": 196,
+   "bent_sayisi": 108,
+   "dipnot_sayisi": 1,
+   "kelime_sayisi": 11905,
+   "karakter_sayisi": 94143,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 181.3,
+    "medyan": 140.0,
+    "maks": 712,
+    "min": 9
+   },
+   "en_uzun_3_madde": [
+    {
+     "birim_id": "masak_tedbirler_yonetmeligi#md24-A",
+     "baslik": "Kripto varlık transferleri",
+     "kelime": 712
+    },
+    {
+     "birim_id": "masak_tedbirler_yonetmeligi#md4",
+     "baslik": "Yükümlü",
+     "kelime": 684
+    },
+    {
+     "birim_id": "masak_tedbirler_yonetmeligi#md8",
+     "baslik": "Dernek ve vakıflarda kimlik tespiti(1)",
+     "kelime": 500
+    }
+   ],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 14,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 0,
+    "tablo_sayisi": 1,
+    "web_artifakt_silinen": 14,
+    "devam_paragrafi_birlestirilen": 11,
+    "duzen": {
+     "govde_punto": 9.0,
+     "sol_kenar": 99,
+     "girinti": 128,
+     "girintili_belge": true,
+     "sag_kenar": 456,
+     "girinti_goreli": 29,
+     "sayfa_sol_kenarlari": [
+      99,
+      111
+     ]
+    },
+    "pdf_sha256": "6410abe9724e3f2e3ba4c427d85d2c980a528526a16e5d71869c384f80cf71f6"
+   },
+   "pdf": "masak_tedbirler_yonetmeligi.pdf",
+   "kaynak_dosya": "pdf/masak_tedbirler_yonetmeligi.pdf",
+   "kaynak_turu": "pdf"
+  },
+  {
+   "belge_id": "tcmb_azami_faiz_tebligi",
+   "sayfa": 3,
+   "bolumleme": "madde",
+   "birim_sayisi": 20,
+   "birim_turleri": {
+    "giris": 1,
+    "madde": 10,
+    "gecici": 8,
+    "ek_bolum": 1
+   },
+   "madde_sayisi_toplam": 18,
+   "madde_normal": 10,
+   "madde_gecici": 8,
+   "madde_ek": 0,
+   "madde_mukerrer": 0,
+   "madde_mulga": 0,
+   "madde_disi_birim": {
+    "giris": 1,
+    "ek_bolum": 1
+   },
+   "fikra_sayisi": 24,
+   "bent_sayisi": 3,
+   "dipnot_sayisi": 0,
+   "kelime_sayisi": 1280,
+   "karakter_sayisi": 9510,
+   "madde_uzunlugu_kelime": {
+    "kapsam": "mulga olmayan madde/gecici/ek birimleri",
+    "ortalama": 63.7,
+    "medyan": 47.0,
+    "maks": 300,
+    "min": 10
+   },
+   "en_uzun_3_madde": [
+    {
+     "birim_id": "tcmb_azami_faiz_tebligi#gecici5",
+     "baslik": "Kredi kartı borçlarının yapılandırılmasında uygulanacak azami faiz oranları",
+     "kelime": 300
+    },
+    {
+     "birim_id": "tcmb_azami_faiz_tebligi#md4",
+     "baslik": "Azami akdi faiz oranlarının belirlenmesi",
+     "kelime": 226
+    },
+    {
+     "birim_id": "tcmb_azami_faiz_tebligi#md5",
+     "baslik": "Azami gecikme faiz oranlarının belirlenmesi",
+     "kelime": 64
+    }
+   ],
+   "temizlik": {
+    "ust_alt_bilgi_silinen": 0,
+    "sayfa_no_silinen": 0,
+    "tireleme_birlestirilen": 0,
+    "dipnot_ref_ayiklanan": 0,
+    "tablo_sayisi": 1,
+    "web_artifakt_silinen": 0,
+    "devam_paragrafi_birlestirilen": 1,
+    "duzen": {
+     "govde_punto": 11.0,
+     "sol_kenar": 83,
+     "girinti": 112,
+     "girintili_belge": true,
+     "sag_kenar": 514,
+     "girinti_goreli": 29,
+     "sayfa_sol_kenarlari": [
+      83
+     ]
+    },
+    "pdf_sha256": "de3a8e1ffeeb8128c5da4fa11a20906cb7272420e4a56dc01ae7dcb433d32e0a"
+   },
+   "pdf": "tcmb_azami_faiz_tebligi.pdf",
+   "kaynak_dosya": "pdf/tcmb_azami_faiz_tebligi.pdf",
+   "kaynak_turu": "pdf"
+  }
+ ],
+ "toplam": {
+  "sayfa": 87,
+  "birim_sayisi": 236,
+  "madde_sayisi_toplam": 209,
+  "madde_normal": 187,
+  "madde_gecici": 22,
+  "madde_ek": 0,
+  "madde_mukerrer": 0,
+  "madde_mulga": 0,
+  "fikra_sayisi": 589,
+  "bent_sayisi": 459,
+  "dipnot_sayisi": 22,
+  "kelime_sayisi": 36343,
+  "karakter_sayisi": 278679,
+  "belge_sayisi": 6,
+  "madde_disi_birim": {
+   "giris": 5,
+   "ek_bolum": 16,
+   "paragraf": 6
+  },
+  "madde_uzunlugu_kelime": {
+   "ortalama": 157.6,
+   "medyan": 107.0,
+   "maks": 1029
+  }
+ }
+}
