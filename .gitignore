@@ -1,0 +1,14 @@
+# Office kilit/geçici dosyaları
+~$*
+*.tmp
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Kenan'ın ham klasörü (içeriği korpus/kenan/ altına standart adlarla alındı)
+Veri_Seti_Hazirlik_Kenan/
+
+# Aday sürümler (yalnızca kesin sürümler depoda tutulur)
+surumler/*-rc/
