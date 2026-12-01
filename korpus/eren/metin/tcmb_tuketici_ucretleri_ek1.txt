@@ -1,0 +1,24 @@
+<<<SAYFA 1>>>
+Ek-1 Ürün veya Hizmet Sınıflandırmaları
+1.Bireysel Krediler
+1.1. Tahsis Ücreti
+1.2. Ekspertiz Ücreti
+1.3. Taşınır ve Taşınmaz Rehin Tesis Ücreti
+2.Mevduat/Katılım Fonu
+2.1. Para Çekme Ücreti
+3. Para ve Kıymetli Maden Transferleri
+3.1. Elektronik Fon Transferi/Kıymetli Maden Transferi Ücreti
+3.2. Havale Ücreti
+3.3. Uluslararası Fon Transferi ve Mesajlaşma Ücreti
+3.4. (Ek:RG-31/12/2020-31351) FAST Ücreti
+4.Kredi Kartları
+4.1. Yıllık Üyelik Ücreti
+4.2. Ek Kart Yıllık Üyelik Ücreti
+4.3. Nakit Avans Çekim Ücreti
+5. Diğer
+5.1. Kiralık Kasa Ücreti
+5.2. Kampanyalı Ürün veya Hizmetler Ücreti
+5.3. Aracılık Hizmetleri Ücreti
+5.4. Arşiv - Araştırma Ücreti
+5.5. Onaya Bağlı Bildirim Ücreti
+5.6. Başka Kuruluş ATM'sinden Yapılan İşlem Ücreti
