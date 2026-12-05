@@ -1,0 +1,142 @@
+[
+ {
+  "no": 1,
+  "oge_id": "X165",
+  "model": "deepseek-flash",
+  "soru_id": "K048",
+  "dogruluk": 1
+ },
+ {
+  "no": 2,
+  "oge_id": "X030",
+  "model": "deepseek-flash",
+  "soru_id": "E039",
+  "dogruluk": 0.5
+ },
+ {
+  "no": 3,
+  "oge_id": "X286",
+  "model": "gemma4",
+  "soru_id": "K034",
+  "dogruluk": 0.5
+ },
+ {
+  "no": 4,
+  "oge_id": "X279",
+  "model": "deepseek-flash",
+  "soru_id": "E018",
+  "dogruluk": 1
+ },
+ {
+  "no": 5,
+  "oge_id": "X113",
+  "model": "gpt-6.1-terra",
+  "soru_id": "K041",
+  "dogruluk": 1
+ },
+ {
+  "no": 6,
+  "oge_id": "X264",
+  "model": "gpt-6.1-terra",
+  "soru_id": "E005",
+  "dogruluk": 1
+ },
+ {
+  "no": 7,
+  "oge_id": "X091",
+  "model": "gpt-6.1-terra",
+  "soru_id": "E015",
+  "dogruluk": 0
+ },
+ {
+  "no": 8,
+  "oge_id": "X090",
+  "model": "gemma4",
+  "soru_id": "E008",
+  "dogruluk": 1
+ },
+ {
+  "no": 9,
+  "oge_id": "X110",
+  "model": "gpt-6.1-terra",
+  "soru_id": "K029",
+  "dogruluk": 0
+ },
+ {
+  "no": 10,
+  "oge_id": "X163",
+  "model": "gemma4",
+  "soru_id": "E047",
+  "dogruluk": 1
+ },
+ {
+  "no": 11,
+  "oge_id": "X069",
+  "model": "deepseek-flash",
+  "soru_id": "K030",
+  "dogruluk": 1
+ },
+ {
+  "no": 12,
+  "oge_id": "X226",
+  "model": "gemma4",
+  "soru_id": "E048",
+  "dogruluk": 0.5
+ },
+ {
+  "no": 13,
+  "oge_id": "X294",
+  "model": "gemma4",
+  "soru_id": "K041",
+  "dogruluk": 1
+ },
+ {
+  "no": 14,
+  "oge_id": "X143",
+  "model": "gpt-6.1-terra",
+  "soru_id": "K039",
+  "dogruluk": 1
+ },
+ {
+  "no": 15,
+  "oge_id": "X162",
+  "model": "deepseek-flash",
+  "soru_id": "K035",
+  "dogruluk": 0.5
+ },
+ {
+  "no": 16,
+  "oge_id": "X105",
+  "model": "deepseek-flash",
+  "soru_id": "E015",
+  "dogruluk": 0
+ },
+ {
+  "no": 17,
+  "oge_id": "X293",
+  "model": "gpt-6.1-terra",
+  "soru_id": "K040",
+  "dogruluk": 1
+ },
+ {
+  "no": 18,
+  "oge_id": "X183",
+  "model": "gemma4",
+  "soru_id": "K037",
+  "dogruluk": 0.5
+ },
+ {
+  "no": 19,
+  "oge_id": "X273",
+  "model": "deepseek-flash",
+  "soru_id": "K019",
+  "dogruluk": 1
+ },
+ {
+  "no": 20,
+  "oge_id": "X216",
+  "model": "gpt-6.1-terra",
+  "soru_id": "E041",
+  "dogruluk": 1
+ }
+]

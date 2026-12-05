@@ -69,7 +69,7 @@ py -X utf8 -I deneyler/degerlendir.py hazirla|dogrula|birlestir
 Notlar: Terra `temperature` kabul etmiyor (varsayılan 1); DeepSeek düşünme modunda, çıktı sınırı 16.000.
 
 **Açık işler:**
-1. Eren 20 cevabı elle puanlar → yargıçla uyum oranı (bildiri için).
+1. ✅ Yargıç uyumu (5 Aralık): Faz 5'ten dengeli 20 öğe (`deneyler/insan_kontrol.py`, `sonuclar/faz5/insan_kontrol/`); Eren 20/20 Claude kararını doğru buldu (%100; %95 güven aralığının alt sınırı ≈ %83). Kontrolcü Claude puanını görerek karar verdi: bildiride "insan doğrulaması" diye yazılır, bağımsız puanlama denmez.
 2. Faz 5: `deneyler/faz4/ara.py` (`ara_toplu(sorular, k=5)`) ile ilk 5 chunk modele verilir, aynı 100 soru, aynı yargıç süreci + sadakat. Faz 4 kararı (tekrar tartışmayın): Kenan'ın sonuçlarına güvenildi, testler yeniden koşulmadı; EmbeddingGemma kapsam dışı.
 3. `Proje_Plani.docx` 3.3 ve 5.1 satırları güncellenmeli (eleme yok, 3 model devam).
 
