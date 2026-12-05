@@ -17,7 +17,7 @@ Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna a
 | 2.4 Faz sonu test raporu | ⏭️ Eren'in kararıyla atlandı |
 | 3. RAG'sız baseline | ✅ Bitti (`deneyler/sonuclar/faz3/ozet.md`). 20 cevabın elle kontrolü (yargıç uyumu) bekliyor |
 | 4. Retrieval karşılaştırması | ✅ Kenan (`teslim_kenan/`, 5 Aralık). Seçilen: **fıkra + multilingual-e5-large**. Faz 5 arayüzü `deneyler/faz4/ara.py`; ayrıntı ve sapmalar `deneyler/faz4/README.md` |
-| **5. RAG + model** | **▶️ Sıradaki; 3 modelin hepsi girer** |
+| 5. RAG + model | ✅ 5 Aralık (`deneyler/sonuclar/faz5/ozet.md`). Doğruluk: DeepSeek 84,9 · Terra 82,6 · Gemma 78,5 (Faz 3: 32,6 / 47,7 / 27,3). Seçim kuralı (`deneyler/faz5_secim_kurali.md`, puanlar açılmadan yazıldı) → **gpt-6.1-terra** (Eren onayladı, tekrar tartışmayın). Yeniden çalıştırma: `py -X utf8 -I deneyler/faz5_rag.py baglam` / `sor --model hepsi`, `degerlendir.py hazirla|dogrula|birlestir --faz 5` |
 | 6–8 | Başlanmadı |
 
 ## Yeni bilgisayarda kurulum
