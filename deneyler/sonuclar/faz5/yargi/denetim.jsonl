@@ -1,0 +1,88 @@
+{"oge_id": "X004", "onay": true}
+{"oge_id": "X005", "onay": true}
+{"oge_id": "X006", "onay": true}
+{"oge_id": "X007", "onay": true}
+{"oge_id": "X009", "onay": true}
+{"oge_id": "X012", "onay": true}
+{"oge_id": "X014", "atif": "kismen", "denetim_notu": "Doğru belge (TCMB 2020/16 Tebliği) ama yanlış madde (5/2; altın 4/4, 4/3): talimata göre kismen, yanlis değil. Aynı atıfı yapan X121 de kismen."}
+{"oge_id": "X022", "onay": true}
+{"oge_id": "X023", "atif": "dogru", "denetim_notu": "Altın md. 17/2 gösterilmiş; md. 14/2 kaynak 1'den ve cevabı destekliyor, md. 13/1 ve Bilgi Sistemleri maddeleri model tarafından uygulanmaz/ilgisiz diye ayrılmış; kural 1."}
+{"oge_id": "X034", "onay": true}
+{"oge_id": "X044", "onay": true}
+{"oge_id": "X046", "sadakat": "tam", "denetim_notu": "370.000/30.000 TL ve 5/1-d (şüpheli işlemde tutar gözetmeksizin) Kaynak 1'de aynen var; bağlantılı işlemlerin atlanması bir eksiklik (doğrulukta cezalandırıldı), kaynakla çelişen ya da kaynakta olmayan iddia değil."}
+{"oge_id": "X047", "onay": true}
+{"oge_id": "X051", "atif": "dogru", "denetim_notu": "Altın md. 46/1-2 gösterilmiş; md. 29/2 kaynak 5'ten ve dâhili bildirimlerin gizliliği iddiasını destekliyor, 5464 md. 32/3 'eğer kastettiğiniz ... ise' diye ayrı bir yoruma ayrılmış; kural 1."}
+{"oge_id": "X055", "onay": true}
+{"oge_id": "X059", "onay": true}
+{"oge_id": "X061", "atif": "dogru", "denetim_notu": "Altın md. 10/1 gösterilmiş; Kredi İşl. Yön. 12/1 'ücret hükmü içermiyor' diye ayrılmış, Tebliğ 10/4 verilen kaynaktan, konut kredisi ücretleriyle ilgili ek bilgi; kural 1."}
+{"oge_id": "X063", "onay": true}
+{"oge_id": "X064", "atif": "dogru", "denetim_notu": "KVKK md. 14/1, altın md. 14/2 ile aynı madde (fıkra farkı önemsiz); 15/5 ve 22/1 verilen kaynaklardan ve cevabın ilgili kısmına dayanak. Aynı cevap tipindeki X087 de dogru."}
+{"oge_id": "X066", "onay": true}
+{"oge_id": "X072", "atif": "dogru", "denetim_notu": "Altın MASAK md. 46/1 gösterilmiş; 5411 md. 42/1 ve Bilgi Sist. md. 13/3-4 verilen kaynaklardan gerçek saklama hükümleri, 'diğer belgeler/iz kayıtları için' diye ayrılarak saklama süresi sorusuna ek bilgi olarak verilmiş; kural 1."}
+{"oge_id": "X074", "onay": true}
+{"oge_id": "X076", "atif": "dogru", "denetim_notu": "Altın Tebliğ md. 10/1 gösterilmiş; 5411 md. 43/2'nin ücret yetkisini düzenlemediği model tarafından açıkça belirtilmiş (ayrılmış ek atıf); kural 1."}
+{"oge_id": "X078", "onay": true}
+{"oge_id": "X084", "onay": true}
+{"oge_id": "X087", "onay": true}
+{"oge_id": "X091", "onay": true}
+{"oge_id": "X094", "onay": true}
+{"oge_id": "X096", "dogruluk": 0.5, "denetim_notu": "Soru tutarı soruyor ve 2.400 TL anahtar bilgi; model yalnızca yüzde yirmi oranını veriyor, tutarı hesaplamıyor. Anahtar bilgi eksik, kural 2."}
+{"oge_id": "X101", "onay": true}
+{"oge_id": "X105", "onay": true}
+{"oge_id": "X108", "onay": true}
+{"oge_id": "X110", "onay": true}
+{"oge_id": "X112", "onay": true}
+{"oge_id": "X118", "onay": true}
+{"oge_id": "X121", "onay": true}
+{"oge_id": "X122", "onay": true}
+{"oge_id": "X126", "onay": true}
+{"oge_id": "X127", "onay": true}
+{"oge_id": "X128", "onay": true}
+{"oge_id": "X134", "onay": true}
+{"oge_id": "X137", "atif": "dogru", "denetim_notu": "Altın KVKK md. 7/1 gösterilmiş; Bilgi Sist. 13/3 verilen kaynaktan ve saklama iddiasını destekliyor, 5411 md. 152/1 model tarafından uygulanmaz diye ayrılmış; kural 1."}
+{"oge_id": "X138", "onay": true}
+{"oge_id": "X141", "onay": true}
+{"oge_id": "X143", "onay": true}
+{"oge_id": "X146", "atif": "dogru", "denetim_notu": "Altın md. 34/7 doğru; md. 39/1 ve 39/3 cevabı destekliyor, md. 38/3 ve 40/3 model tarafından mobil senaryoya ilişkin olmadığı belirtilerek ayrılmış; kural 1."}
+{"oge_id": "X148", "dogruluk": 0.5, "denetim_notu": "Anahtar bilgi 'istisna yalnızca maddede sayılan kurumlar için' cevapta yok (yargıç da eksikliği tespit etmiş); kural 2."}
+{"oge_id": "X150", "atif": "dogru", "denetim_notu": "Md. 27/2 ve 28/2 doğru; ek md. 29/3 verilen kaynaklardan gerçek hüküm, 'Ek olarak' diye ayrılmış ve şüpheli işlem bildirimiyle ilgili; kural 1."}
+{"oge_id": "X155", "onay": true}
+{"oge_id": "X162", "atif": "dogru", "denetim_notu": "KVKK md. 7/1 doğru; 5411 md. 152/1 ve Bilgi Sistemleri md. 9/1, 10/1, 13/3 verilen kaynaklardan gerçek hükümler ve model hepsini silme/cezaya uygulanmaz diye açıkça ayırmış; kural 1."}
+{"oge_id": "X171", "onay": true}
+{"oge_id": "X178", "onay": true}
+{"oge_id": "X179", "onay": true}
+{"oge_id": "X180", "atif": "dogru", "denetim_notu": "Tebliğ md. 10/1 doğru; Kredi İşlemleri Yön. md. 12/1 verilen kaynaklardan gerçek hüküm ve sorudaki ekspertiz kısmına ilişkin iddiayı destekliyor, ilgisiz değil; kural 1."}
+{"oge_id": "X183", "onay": true}
+{"oge_id": "X189", "onay": true}
+{"oge_id": "X192", "onay": true}
+{"oge_id": "X195", "atif": "dogru", "denetim_notu": "Tebliğ md. 10/1 doğru; 5411 md. 43/2 verilen kaynaktan gerçek hüküm ve model bu hükmün ücret/komisyonu düzenlemediğini açıkça belirterek ayırmış; kural 1."}
+{"oge_id": "X200", "atif": "dogru", "denetim_notu": "Md. 4/1 doğru; Geçici 5 hükümleri model tarafından 'alışveriş faizine uygulanmaz' diye açıkça ayrılmış; kural 1."}
+{"oge_id": "X205", "onay": true}
+{"oge_id": "X208", "onay": true}
+{"oge_id": "X210", "dogruluk": 0.5, "denetim_notu": "Anahtar bilgi 'internet sitesinde' duyuru cevapta yok (yargıç da eksikliği tespit etmiş); kural 2."}
+{"oge_id": "X213", "onay": true}
+{"oge_id": "X214", "onay": true}
+{"oge_id": "X218", "atif": "dogru", "denetim_notu": "KVKK md. 6/1 doğru; md. 6/3 cevabı destekliyor, Bilgi Sistemleri md. 6/6 tamamlayıcı not olarak sınırı belirtilerek ayrılmış; ikisi de verilen kaynaklardan gerçek hüküm; kural 1."}
+{"oge_id": "X227", "atif": "dogru", "denetim_notu": "Tebliğ md. 10/3 doğru; KVKK md. 13/3 model tarafından 'somut olaya uygulanabilir değildir' diye açıkça ayrılmış; kural 1."}
+{"oge_id": "X230", "onay": true}
+{"oge_id": "X233", "atif": "dogru", "denetim_notu": "5411 md. 42/1 doğru; Bilgi Sistemleri 13/3, 27/5 ve MASAK 46/1 verilen kaynaklardan gerçek hükümler, 'karıştırılmaması gereken ayrım' olarak karşılaştırma için ayrılmış; kural 1."}
+{"oge_id": "X235", "onay": true}
+{"oge_id": "X236", "atif": "dogru", "denetim_notu": "5464 md. 9/1 doğru, Kart Yön. 22/2 destekliyor; 22/7, Tebliğ 7/1 ve 5464 md. 22/1 'Uygulanmayan kaynaklar' / 'Karşılaştırma için' diye açıkça ayrılmış; kural 1."}
+{"oge_id": "X241", "onay": true}
+{"oge_id": "X242", "atif": "dogru", "denetim_notu": "Md. 16/3 doğru; 5411 md. 48/2 verilen kaynaktan gerçek hüküm ve katılım bankası finansman yöntemleriyle cevabı destekliyor; Mevduat Yön. 6/8-10 'sorudaki usulü düzenlemez' diye ayrılmış; kural 1."}
+{"oge_id": "X243", "onay": true}
+{"oge_id": "X246", "onay": true}
+{"oge_id": "X247", "onay": true}
+{"oge_id": "X248", "onay": true}
+{"oge_id": "X249", "onay": true}
+{"oge_id": "X251", "onay": true}
+{"oge_id": "X255", "onay": true}
+{"oge_id": "X256", "onay": true}
+{"oge_id": "X265", "onay": true}
+{"oge_id": "X270", "onay": true}
+{"oge_id": "X274", "onay": true}
+{"oge_id": "X278", "atif": "kismen", "denetim_notu": "Model altın belgeyi (TCMB Azami Faiz Tebliği 2020/16) md. 5/2 ile göstermiş; doğru belge yanlış madde talimata göre 'kismen', 'yanlis' değil."}
+{"oge_id": "X279", "atif": "dogru", "denetim_notu": "Md. 34/10 doğru; ek md. 34/3 verilen kaynaktan gerçek hüküm ve kimlik doğrulamaya aykırılığın sonucuna ilişkin, ilgisiz değil; kural 1."}
+{"oge_id": "X280", "atif": "dogru", "denetim_notu": "Md. 5/1-b doğru; md. 24/A/1 ve 24/A/6 verilen kaynaklardan gerçek hükümler ve sorunun kripto kısmına ilişkin tamamlayıcı bilgi olarak kullanılmış (24/A/6 için eşik olmadığı ayrıca belirtilmiş); kural 1."}
+{"oge_id": "X283", "onay": true}
+{"oge_id": "X290", "atif": "dogru", "denetim_notu": "KVKK md. 7/1 doğru; 5411 md. 152/1 model tarafından silme talebine uygulanmaz diye ayrılmış, Bilgi Sistemleri md. 13/3 saklama yükümlülüğü olarak silme konusuyla ilgili ve verilen kaynaktan gerçek hüküm; kural 1."}
