@@ -13,5 +13,8 @@ Veri_Seti_Hazirlik_Kenan/
 # Aday sürümler (yalnızca kesin sürümler depoda tutulur)
 surumler/*-rc/
 
+# Faz 4 embedding önbelleği (ara.py yeniden üretir)
+deneyler/faz4/onbellek/
+
 # API anahtarları (asla commit edilmez)
 .env

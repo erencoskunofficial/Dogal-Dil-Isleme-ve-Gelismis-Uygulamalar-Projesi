@@ -1,6 +1,6 @@
 # HANDOFF — Bankacılık Mevzuatı RAG Projesi
 
-Son güncelleme: 2 Aralık 2026 · Yazan: Claude (Eren'in oturumu) · Yeni bilgisayarda bu dosyayla devam edilir.
+Son güncelleme: 5 Aralık 2026 · Yazan: Claude (Eren'in oturumu) · Yeni bilgisayarda bu dosyayla devam edilir.
 
 ## Hedef
 Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna ait akademik bildiri. Ekip: **Eren** (kullanıcı) ve **Kenan**. Plan: `Proje_Plani.docx`, fazlar 1–8.
@@ -16,8 +16,8 @@ Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna a
 | 2.3 İnsan kontrolü | ⏳ Eren soruları okudu, "okey" dedi. Excel'e resmî ONAY yazılmadı; gerekirse `testseti/birlesik_insan_kontrol.xlsx` |
 | 2.4 Faz sonu test raporu | ⏭️ Eren'in kararıyla atlandı |
 | 3. RAG'sız baseline | ✅ Bitti (`deneyler/sonuclar/faz3/ozet.md`). 20 cevabın elle kontrolü (yargıç uyumu) bekliyor |
-| **4. Retrieval karşılaştırması** | **▶️ Kenan, şartname: `FAZ4_KENAN_IS_PAKETI.md`** |
-| 5. RAG + model | Faz 4 bitince; 3 modelin hepsi girer |
+| 4. Retrieval karşılaştırması | ✅ Kenan (`teslim_kenan/`, 5 Aralık). Seçilen: **fıkra + multilingual-e5-large**. Faz 5 arayüzü `deneyler/faz4/ara.py`; ayrıntı ve sapmalar `deneyler/faz4/README.md` |
+| **5. RAG + model** | **▶️ Sıradaki; 3 modelin hepsi girer** |
 | 6–8 | Başlanmadı |
 
 ## Yeni bilgisayarda kurulum
@@ -70,7 +70,7 @@ Notlar: Terra `temperature` kabul etmiyor (varsayılan 1); DeepSeek düşünme m
 
 **Açık işler:**
 1. Eren 20 cevabı elle puanlar → yargıçla uyum oranı (bildiri için).
-2. Kenan Faz 4'ü bitirip push eder → Faz 5: `deneyler/faz4/ara.py` ile ilk 5 chunk modele verilir, aynı 100 soru, aynı yargıç süreci + sadakat.
+2. Faz 5: `deneyler/faz4/ara.py` (`ara_toplu(sorular, k=5)`) ile ilk 5 chunk modele verilir, aynı 100 soru, aynı yargıç süreci + sadakat. Faz 4 kararı (tekrar tartışmayın): Kenan'ın sonuçlarına güvenildi, testler yeniden koşulmadı; EmbeddingGemma kapsam dışı.
 3. `Proje_Plani.docx` 3.3 ve 5.1 satırları güncellenmeli (eleme yok, 3 model devam).
 
 ## Araçlar
