@@ -51,7 +51,11 @@ export type Olay =
   | { tur: 'bitti'; mesaj_id: number; sorgu_id: number; baslik: string; baglam: Baglam; sure_ms: number }
   | { tur: 'hata'; metin: string }
 
+export type Oturum = { giris_gerekli: boolean; girildi: boolean; kullanici: string | null }
+
 async function json<T>(r: Response): Promise<T> {
+  // Oturum düştüyse (süre doldu, çıkış yapıldı) uygulama giriş ekranına döner
+  if (r.status === 401 && !r.url.endsWith('/api/giris')) dispatchEvent(new Event('oturum-dustu'))
   if (!r.ok) {
     let mesaj = `İstek başarısız (${r.status})`
     try {
@@ -63,7 +67,13 @@ async function json<T>(r: Response): Promise<T> {
   return r.status === 204 ? (undefined as T) : r.json()
 }
 
+const postJson = (yol: string, govde: unknown) =>
+  fetch(yol, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(govde) })
+
 export const api = {
+  oturum: () => fetch('/api/oturum').then(json<Oturum>),
+  giris: (kullanici: string, sifre: string) => postJson('/api/giris', { kullanici, sifre }).then(json<{ girildi: boolean }>),
+  cikis: () => fetch('/api/cikis', { method: 'POST' }).then(json<{ girildi: boolean }>),
   sohbetler: () => fetch('/api/sohbetler').then(json<SohbetOzeti[]>),
   sohbet: (id: string) => fetch(`/api/sohbetler/${id}`).then(json<SohbetDetayi>),
   olustur: () => fetch('/api/sohbetler', { method: 'POST' }).then(json<SohbetOzeti & { baglam: Baglam }>),

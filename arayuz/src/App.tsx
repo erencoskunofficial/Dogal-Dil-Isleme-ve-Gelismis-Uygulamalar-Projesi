@@ -11,7 +11,7 @@ const yoldanId = () => location.pathname.match(/^\/s\/([0-9a-f]{32})$/)?.[1] ?? 
 const ekrana = (m: Mesaj): EkranMesaji => ({ ...m, anahtar: `m${m.id}` })
 const genisEkran = () => matchMedia('(min-width: 1024px)').matches
 
-export default function App() {
+export default function App({ cikis }: { cikis?: () => void }) {
   const [sohbetler, setSohbetler] = useState<SohbetOzeti[]>([])
   const [aktif, setAktif] = useState<string | null>(yoldanId)
   const [mesajlar, setMesajlar] = useState<EkranMesaji[]>([])
@@ -209,7 +209,7 @@ export default function App() {
           <div className="fixed inset-0 z-30 bg-slate-950/40 backdrop-blur-sm lg:hidden" onClick={() => setKenar(false)} />
           <div className="fixed inset-y-0 left-0 z-40 lg:static lg:z-auto">
             <KenarCubugu sohbetler={sohbetler} aktif={aktif} yeni={yeni} sec={sec} adlandir={adlandir} sil={sil}
-              kapat={() => setKenar(false)} koyu={koyu} temaDegistir={() => setKoyu(!koyu)} />
+              kapat={() => setKenar(false)} koyu={koyu} temaDegistir={() => setKoyu(!koyu)} cikis={cikis} />
           </div>
         </>
       )}

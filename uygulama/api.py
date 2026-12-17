@@ -11,12 +11,13 @@ import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, StreamingResponse
+from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from . import ayarlar
+from .giris import ACIK_YOLLAR, CEREZ, SURE_SN, Giris, https_mi, istemci_ip
 from .kayit import Kayitci
 from .rag import ModelHatasi, RagServisi, belge_bilgileri, openai_cagir
 from .sohbet import OpenAIIstemcisi, SohbetServisi
@@ -97,6 +98,11 @@ class MesajIstegi(BaseModel):
         return v
 
 
+class GirisIstegi(BaseModel):
+    kullanici: str = Field(..., max_length=100)
+    sifre: str = Field(..., max_length=200)
+
+
 class SohbetGuncelleme(BaseModel):
     baslik: str = Field(..., min_length=1, max_length=120)
 
@@ -121,8 +127,15 @@ def _varsayilan_servisler():
 
 
 def uygulama_olustur(rag: RagServisi | None = None, kayitci: Kayitci | None = None,
-                     sohbet: SohbetServisi | None = None) -> FastAPI:
-    """Testler sahte arama/model ve geçici veritabanı verebilir; verilmezse gerçek servisler kurulur."""
+                     sohbet: SohbetServisi | None = None, giris: Giris | None = None) -> FastAPI:
+    """Testler sahte arama/model ve geçici veritabanı verebilir; verilmezse gerçek servisler kurulur.
+    `giris` verilmezse .env'deki GIRIS_* ayarları kullanılır (test ortamında rag verildiyse giriş kapalı)."""
+    if giris is None:
+        giris = Giris(None, None) if rag is not None else Giris.ayarlardan()
+    if giris.acik and len(giris.sifre) < 8:
+        raise SystemExit("GIRIS_SIFRE en az 8 karakter olmalı.")
+    print(f"[api] Giriş: {'açık (kullanıcı: ' + giris.kullanici + ')' if giris.acik else 'KAPALI (GIRIS_SIFRE yok)'}",
+          file=sys.stderr)
 
     @asynccontextmanager
     async def yasam(app: FastAPI):
@@ -134,7 +147,45 @@ def uygulama_olustur(rag: RagServisi | None = None, kayitci: Kayitci | None = No
         yield
 
     app = FastAPI(title="Bankacılık Mevzuatı Soru-Cevap", version="2.0", lifespan=yasam)
+    app.state.giris = giris
     app.mount("/statik", StaticFiles(directory=STATIK), name="statik")
+
+    # --- Giriş ---------------------------------------------------------------------------
+
+    @app.middleware("http")
+    async def oturum_denetimi(request: Request, sonraki):
+        yol = request.url.path
+        korunan = yol.startswith("/api/") or yol in ("/docs", "/redoc", "/openapi.json")
+        if giris.acik and korunan and yol not in ACIK_YOLLAR \
+                and not giris.jeton_gecerli(request.cookies.get(CEREZ)):
+            return JSONResponse({"detail": "Giriş gerekli."}, status_code=401)
+        return await sonraki(request)
+
+    @app.get("/api/oturum")
+    def oturum(request: Request):
+        return {"giris_gerekli": giris.acik, "girildi": giris.jeton_gecerli(request.cookies.get(CEREZ)),
+                "kullanici": giris.kullanici if giris.acik else None}
+
+    @app.post("/api/giris")
+    def giris_yap(istek: GirisIstegi, request: Request, response: Response):
+        if not giris.acik:
+            return {"girildi": True}
+        ip = istemci_ip(request)
+        if giris.engelli_mi(ip):
+            raise HTTPException(429, "Çok fazla hatalı deneme. Birkaç dakika sonra tekrar deneyin.")
+        if not giris.dogrula(istek.kullanici, istek.sifre):
+            giris.hatali_deneme(ip)
+            time.sleep(0.5)  # deneme hızını yavaşlat
+            raise HTTPException(401, "Kullanıcı adı veya şifre hatalı.")
+        giris.basarili(ip)
+        response.set_cookie(CEREZ, giris.jeton_uret(), max_age=SURE_SN, httponly=True, samesite="lax",
+                            secure=https_mi(request), path="/")
+        return {"girildi": True, "kullanici": giris.kullanici}
+
+    @app.post("/api/cikis")
+    def cikis(response: Response):
+        response.delete_cookie(CEREZ, path="/")
+        return {"girildi": False}
     react_var = (ARAYUZ / "index.html").exists()
     if react_var and (ARAYUZ / "assets").exists():
         app.mount("/assets", StaticFiles(directory=ARAYUZ / "assets"), name="assets")

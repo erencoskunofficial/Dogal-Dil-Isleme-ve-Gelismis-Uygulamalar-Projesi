@@ -2,17 +2,22 @@
 
     py -X utf8 -I testler/smoke.py                       # http://127.0.0.1:8000
     py -X utf8 -I testler/smoke.py --url http://... --soru-yok   # OpenAI çağrısı yapmadan
+    $env:GIRIS_SIFRE = "..."; py -X utf8 -I testler/smoke.py      # giriş açıksa (kullanıcı: --kullanici, varsayılan admin)
 
 Yalnızca standart kütüphane kullanır. Bir kontrol başarısız olursa çıkış kodu 1'dir.
 """
 import argparse
+import http.cookiejar
 import json
+import os
 import re
 import sys
 import time
 import urllib.error
 import urllib.request
 
+# Oturum çerezi bütün isteklerde taşınır (giriş açıksa)
+_ACICI = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 SORU = "Kredi kartı asgari ödeme tutarı süresinde ödenmezse ne olur?"
 
 
@@ -20,7 +25,7 @@ def istek(url, yol, govde=None, zaman_asimi=180, method=None):
     veri = json.dumps(govde).encode("utf-8") if govde is not None else None
     req = urllib.request.Request(url + yol, data=veri, headers={"Content-Type": "application/json"}, method=method)
     try:
-        with urllib.request.urlopen(req, timeout=zaman_asimi) as r:
+        with _ACICI.open(req, timeout=zaman_asimi) as r:
             return r.status, r.read().decode("utf-8")
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode("utf-8", "replace")
@@ -31,7 +36,7 @@ def sohbet_akisi(url, sid, mesaj, t0):
     req = urllib.request.Request(f"{url}/api/sohbetler/{sid}/mesaj", data=json.dumps({"icerik": mesaj}).encode(),
                                  headers={"Content-Type": "application/json"})
     olaylar, ilk = [], None
-    with urllib.request.urlopen(req, timeout=240) as r:
+    with _ACICI.open(req, timeout=240) as r:
         for satir in r:
             satir = satir.decode("utf-8").strip()
             if satir.startswith("data: "):
@@ -46,6 +51,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default="http://127.0.0.1:8000")
     ap.add_argument("--soru-yok", action="store_true", help="/api/sor ile gerçek model çağrısı yapma")
+    ap.add_argument("--kullanici", default=os.environ.get("GIRIS_KULLANICI", "admin"))
     a = ap.parse_args()
 
     sonuclar = []
@@ -53,6 +59,20 @@ def main():
     def kontrol(ad, kosul, ayrinti=""):
         sonuclar.append(bool(kosul))
         print(f"[{'TAMAM' if kosul else 'HATA '}] {ad}" + (f" — {ayrinti}" if ayrinti else ""), flush=True)
+
+    kod, govde = istek(a.url, "/api/oturum")
+    oturum = json.loads(govde) if kod == 200 else {}
+    if oturum.get("giris_gerekli"):
+        kod, _ = istek(a.url, "/api/sohbetler")
+        kontrol("Girişsiz API isteği → 401", kod == 401)
+        kod, _ = istek(a.url, "/api/giris", {"kullanici": a.kullanici, "sifre": "kesinlikle-yanlis"})
+        kontrol("Yanlış şifre → 401", kod == 401)
+        sifre = os.environ.get("GIRIS_SIFRE")
+        kod, _ = istek(a.url, "/api/giris", {"kullanici": a.kullanici, "sifre": sifre or ""})
+        kontrol("Giriş (GIRIS_SIFRE ortam değişkeninden)", kod == 200,
+                "" if sifre else "GIRIS_SIFRE ortam değişkeni verilmedi")
+        if kod != 200:
+            print("Giriş yapılamadı; diğer kontroller atlandı."); sys.exit(1)
 
     kod, govde = istek(a.url, "/api/saglik")
     saglik = json.loads(govde) if kod == 200 else {}

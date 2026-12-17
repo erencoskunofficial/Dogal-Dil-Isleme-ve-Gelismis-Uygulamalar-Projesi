@@ -1,4 +1,4 @@
-import { Check, MessageSquare, Moon, PanelLeftClose, Pencil, Plus, Scale, Search, Sun, Trash2, X } from 'lucide-react'
+import { Check, LogOut, MessageSquare, Moon, PanelLeftClose, Pencil, Plus, Scale, Search, Sun, Trash2, X } from 'lucide-react'
 import { useMemo, useState } from 'react'
 import type { SohbetOzeti } from '../api'
 import { grupla } from '../yardimci'
@@ -13,9 +13,10 @@ type Props = {
   kapat: () => void
   koyu: boolean
   temaDegistir: () => void
+  cikis?: () => void
 }
 
-export function KenarCubugu({ sohbetler, aktif, yeni, sec, adlandir, sil, kapat, koyu, temaDegistir }: Props) {
+export function KenarCubugu({ sohbetler, aktif, yeni, sec, adlandir, sil, kapat, koyu, temaDegistir, cikis }: Props) {
   const [arama, setArama] = useState('')
   const gruplar = useMemo(() => {
     const a = arama.trim().toLocaleLowerCase('tr')
@@ -73,11 +74,19 @@ export function KenarCubugu({ sohbetler, aktif, yeni, sec, adlandir, sil, kapat,
       <div className="flex items-center justify-between border-t border-slate-200 px-4 py-3 text-xs text-slate-500
         dark:border-slate-800 dark:text-slate-400">
         <span>Kaynak atıflı RAG · gpt-6.1-terra</span>
-        <button type="button" onClick={temaDegistir} title={koyu ? 'Açık tema' : 'Koyu tema'}
-          className="rounded-md p-1.5 transition hover:bg-slate-200/70 hover:text-slate-700 dark:hover:bg-slate-800
-            dark:hover:text-slate-200">
-          {koyu ? <Sun className="size-4" /> : <Moon className="size-4" />}
-        </button>
+        <div className="flex items-center gap-0.5">
+          <button type="button" onClick={temaDegistir} title={koyu ? 'Açık tema' : 'Koyu tema'}
+            className="rounded-md p-1.5 transition hover:bg-slate-200/70 hover:text-slate-700 dark:hover:bg-slate-800
+              dark:hover:text-slate-200">
+            {koyu ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          </button>
+          {cikis && (
+            <button type="button" onClick={cikis} title="Çıkış yap" aria-label="Çıkış yap"
+              className="rounded-md p-1.5 transition hover:bg-slate-200/70 hover:text-rose-600 dark:hover:bg-slate-800">
+              <LogOut className="size-4" />
+            </button>
+          )}
+        </div>
       </div>
     </aside>
   )

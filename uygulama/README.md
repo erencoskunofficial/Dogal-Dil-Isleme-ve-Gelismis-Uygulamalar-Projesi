@@ -58,6 +58,41 @@ docker compose up -d --build
 | `api` | `mevzuat-soru-cevap:2.0` (kökteki `Dockerfile`; React arayüzü imajda derlenir) | 127.0.0.1:8000 | `hf_onbellek` (model), `embedding_onbellek` (vektörler), `uygulama_veri` (SQLite) |
 | `qdrant` | `qdrant/qdrant:v1.20.4` | dışarı açık değil | `qdrant_veri` |
 
+## Giriş ve telefondan erişim (sunum için)
+
+**Giriş:** `.env` dosyasına şu satırları ekleyin:
+
+```
+GIRIS_KULLANICI=admin
+GIRIS_SIFRE=<en az 8 karakter>
+```
+
+Sonra `docker compose up -d` çalıştırın.
+
+- Giriş yapılmadan arayüz giriş ekranını gösterir. `/api/saglik` dışındaki bütün API uç noktaları 401 döner, Swagger (`/docs`) dahil.
+- Oturum 7 gün geçerlidir; çerez HttpOnly ve SameSite=Lax'tır.
+- Aynı adresten 5 dakika içinde 5 hatalı denemeden sonra giriş geçici olarak kilitlenir (429).
+- `GIRIS_SIFRE` boşsa giriş kapalıdır. Yalnızca kendi bilgisayarınızda kullanın.
+- Çıkış: kenar çubuğunun altındaki düğme.
+
+**Telefondan erişim (Cloudflare Tunnel, ücretsiz, hesap gerekmez):** Uygulama bilgisayarda çalışırken geçici bir HTTPS adresi açılır.
+
+```powershell
+winget install --id Cloudflare.cloudflared      # bir kez
+cloudflared tunnel --url http://127.0.0.1:8000
+```
+
+- Çıktıdaki `https://<rastgele>.trycloudflare.com` adresi telefonda açılır.
+- Komut kapatılınca (Ctrl+C) adres de kapanır; her çalıştırmada adres değişir.
+- **Tünel açmadan önce `GIRIS_SIFRE` mutlaka tanımlı olmalı.** Yoksa adresi bilen herkes soru sorabilir ve her soru OpenAI hesabından ücret düşer.
+- HTTPS üzerinden gelindiğinde çerez otomatik olarak `Secure` olur.
+
+**Smoke testi giriş açıkken:**
+
+```powershell
+$env:GIRIS_SIFRE = "..."; py -X utf8 -I testler\smoke.py
+```
+
 ## Docker'sız (geliştirme)
 
 ```powershell
@@ -92,6 +127,9 @@ Cevaptaki `[Kaynak N]` numaraları, modele verilen ve arayüzde listelenen kayna
 | `QDRANT_URL` | boş → yerel dosya modu | Docker'da `http://qdrant:6333` |
 | `QDRANT_YEREL_YOL` | `veri/qdrant_yerel` | |
 | `VERITABANI_YOLU` | `veri/kayitlar.sqlite3` | |
+| `GIRIS_KULLANICI` | `admin` | Giriş kullanıcı adı |
+| `GIRIS_SIFRE` | boş → giriş kapalı | En az 8 karakter. Dışarı açarken zorunlu |
+| `GIRIS_GIZLI_ANAHTAR` | her açılışta rastgele | Oturum imza anahtarı; verilirse oturumlar yeniden başlatmada düşmez |
 
 ## Testler
 
