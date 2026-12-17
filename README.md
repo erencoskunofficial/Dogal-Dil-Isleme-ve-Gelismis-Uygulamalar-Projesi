@@ -1,6 +1,8 @@
 # Bankacılık Mevzuatı RAG Benchmark'ı
 
-Kurumsal dokümanlar ve bankacılık mevzuatı üzerinde **metne bağlı ve kaynak atıflı** RAG mimarisi geliştirme projesinin veri seti (Faz 2).
+Kurumsal dokümanlar ve bankacılık mevzuatı üzerinde **metne bağlı ve kaynak atıflı** RAG mimarisi geliştirme projesi: veri seti (Faz 2), deneyler (Faz 3–5) ve uygulama (Faz 6).
+
+**Uygulamayı çalıştırmak için:** `.env.example`'ı `.env` olarak kopyalayıp `OPENAI_API_KEY` yazın, sonra `docker compose up -d --build` → http://127.0.0.1:8000. Ayrıntılar: [`uygulama/README.md`](uygulama/README.md).
 
 - **Korpus:** 13 belge (kanun, yönetmelik, tebliğ, BDDK kurul kararı), madde/fıkra/bent ve sayfa düzeyinde yapılandırılmış **565 birim**
 - **Test seti:** 100 soru (50 Eren `E001–E050`, 50 Kenan `K001–K050`). Her soruda beklenen cevap, dayanak madde, sayfa ve madde metninden birebir alıntı var.
@@ -21,6 +23,11 @@ Kurumsal dokümanlar ve bankacılık mevzuatı üzerinde **metne bağlı ve kayn
 | `testseti/*_insan_kontrol.xlsx` | İnsan kontrolü tabloları (JSONL'den üretilir) |
 | `araclar/` | Betikler |
 | `surumler/v1.0/` | Dondurulmuş veri seti + `MANIFEST.json` |
+| `deneyler/` | Faz 3 (RAG'sız), Faz 4 arama arayüzü, Faz 5 (RAG) betikleri ve sonuçları |
+| `teslim_kenan/` | Faz 4 chunk setleri ve retrieval karşılaştırması (Kenan) |
+| `uygulama/` | Faz 6: FastAPI servisi, arayüz, Qdrant ve SQLite katmanı |
+| `testler/` | Faz 6 birim, entegrasyon, canlı ve smoke testleri |
+| `Dockerfile`, `docker-compose.yml` | Uygulama ve Qdrant konteynerleri |
 
 ## Kurulum
 
@@ -53,4 +60,4 @@ py -X utf8 -I araclar/dondur.py --kontrol v1.0            # dondurulmuş sürüm
 
 Faz 2.1'deki "madde bazında ayrıştırma" RAG chunking'i **değildir**. Yapısal birimler; altın etiket, atıf ve retrieval ölçümü için sabit referans görevi görür. Chunking yöntemleri Faz 4'te bu birimlerden üretilerek karşılaştırılır.
 
-Ayrıntılar: `FAZ2_EREN_RAPOR.md`, `BIRLESTIRME_RAPORU.md`.
+Ayrıntılar: `FAZ2_EREN_RAPOR.md`, `BIRLESTIRME_RAPORU.md`, `deneyler/sonuclar/faz5/ozet.md`, `FAZ6_RAPOR.md`.

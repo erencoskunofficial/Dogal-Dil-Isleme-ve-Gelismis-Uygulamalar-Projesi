@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bankacılık Mevzuatı Soru-Cevap</title>
+  <link rel="stylesheet" href="/statik/stil.css">
+</head>
+<body>
+  <header>
+    <h1>Bankacılık Mevzuatı Soru-Cevap</h1>
+    <p class="alt">Cevaplar yalnızca korpustaki 13 mevzuat belgesine dayanır ve kaynaklarıyla gösterilir.</p>
+  </header>
+
+  <main>
+    <form id="form" autocomplete="off">
+      <label for="soru" class="gizli">Sorunuz</label>
+      <textarea id="soru" name="soru" rows="3" maxlength="1000"
+        placeholder="Örn. Kredi kartı asgari ödeme tutarını ödemezsem ne olur?" required></textarea>
+      <div class="satir">
+        <span id="sayac" class="soluk">0 / 1000</span>
+        <button type="submit" id="gonder">Sor</button>
+      </div>
+    </form>
+
+    <section id="durum" role="status" aria-live="polite"></section>
+
+    <section id="sonuc" hidden>
+      <article id="cevap" class="kart"></article>
+      <div id="geri" class="satir soluk">
+        <span>Bu cevap faydalı mıydı?</span>
+        <button type="button" class="ikincil" data-deger="1">Evet</button>
+        <button type="button" class="ikincil" data-deger="-1">Hayır</button>
+        <span id="geri-durum"></span>
+      </div>
+      <h2>Kaynaklar</h2>
+      <ol id="kaynaklar"></ol>
+    </section>
+  </main>
+
+  <footer class="soluk">
+    Bu sistem bir araştırma projesidir; hukuki görüş yerine geçmez. Mevzuatın güncel hâli için resmî kaynaklara bakın.
+  </footer>
+  <script src="/statik/uygulama.js"></script>
+</body>
+</html>

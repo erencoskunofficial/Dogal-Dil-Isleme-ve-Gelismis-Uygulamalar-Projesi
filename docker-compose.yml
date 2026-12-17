@@ -1,0 +1,35 @@
+# Faz 6: docker compose up -d --build
+# Arayüz: http://127.0.0.1:8000   ·   API belgeleri: http://127.0.0.1:8000/docs
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.4
+    restart: unless-stopped
+    volumes:
+      - qdrant_veri:/qdrant/storage
+    # Dışarı port açılmaz; yalnızca api servisi erişir.
+
+  api:
+    build: .
+    image: mevzuat-soru-cevap:1.0
+    restart: unless-stopped
+    depends_on:
+      - qdrant
+    env_file:
+      - path: .env          # OPENAI_API_KEY; git'e girmez
+        required: false
+    environment:
+      TZ: Europe/Istanbul          # kayıtlardaki zaman damgaları Türkiye saatiyle
+      QDRANT_URL: http://qdrant:6333
+      VERITABANI_YOLU: /app/veri/kayitlar.sqlite3
+    ports:
+      - "127.0.0.1:8000:8000"   # Faz 7'de yayına alırken değişecek
+    volumes:
+      - hf_onbellek:/home/app/.cache/huggingface      # embedding modeli
+      - embedding_onbellek:/app/deneyler/faz4/onbellek # chunk vektörleri (.npy)
+      - uygulama_veri:/app/veri                         # SQLite sorgu kayıtları
+
+volumes:
+  qdrant_veri:
+  hf_onbellek:
+  embedding_onbellek:
+  uygulama_veri:

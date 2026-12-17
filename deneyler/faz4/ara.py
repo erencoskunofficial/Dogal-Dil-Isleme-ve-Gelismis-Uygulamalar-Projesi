@@ -110,17 +110,28 @@ def ara(soru: str, k: int = 5) -> list[dict]:
     return ara_toplu([soru], k=k)[0]
 
 
-def ara_toplu(sorular: list[str], k: int = 5) -> list[list[dict]]:
-    """Birden çok soruyu tek seferde kodlayarak arar (Faz 5'te 100 soru için hızlı yol)."""
-    _hazirla()
+def soru_vektorleri(sorular: list[str]) -> np.ndarray:
+    """Soruları "query: " önekiyle kodlar (L2-normalize). Faz 6 uygulaması da bunu kullanır."""
     model = _model_yukle()
-    q = model.encode(
+    return model.encode(
         [f"query: {s}" for s in sorular],
         batch_size=BATCH,
         normalize_embeddings=True,
         convert_to_numpy=True,
         show_progress_bar=False,
     ).astype(np.float32)
+
+
+def chunk_vektorleri() -> tuple[list[dict], np.ndarray, str]:
+    """Bütün chunk'lar, embedding'leri (önbellekten) ve parmak izi. Faz 6'da Qdrant'a yüklemek için."""
+    _hazirla()
+    return _chunklar, _vektorler, _parmak_izi(_chunklar)
+
+
+def ara_toplu(sorular: list[str], k: int = 5) -> list[list[dict]]:
+    """Birden çok soruyu tek seferde kodlayarak arar (Faz 5'te 100 soru için hızlı yol)."""
+    _hazirla()
+    q = soru_vektorleri(sorular)
     skorlar = q @ _vektorler.T
     sonuc = []
     for satir in skorlar:

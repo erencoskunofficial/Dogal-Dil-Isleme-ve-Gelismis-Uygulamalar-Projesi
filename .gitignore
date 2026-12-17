@@ -18,3 +18,7 @@ deneyler/faz4/onbellek/
 
 # API anahtarları (asla commit edilmez)
 .env
+
+# Faz 6 uygulamasının yerel verisi (SQLite kayıtları, yerel Qdrant) ve test önbelleği
+veri/
+.pytest_cache/

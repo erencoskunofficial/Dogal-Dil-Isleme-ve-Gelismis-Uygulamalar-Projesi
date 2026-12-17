@@ -1,0 +1,8 @@
+# Faz 6 uygulaması. torch ayrıca kurulur (CPU): pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+# Embedding tarafı deneyler/faz4/requirements.txt ile aynı sürümler (Faz 4/5 sonuçlarıyla aynı vektörler).
+sentence-transformers==6.3.0
+transformers==5.26.0
+numpy==2.1.3
+fastapi==0.168.2
+uvicorn==0.58.0
+qdrant-client==1.20.1
