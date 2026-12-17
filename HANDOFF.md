@@ -1,9 +1,25 @@
 # HANDOFF — Bankacılık Mevzuatı RAG Projesi
 
-Son güncelleme: 5 Aralık 2026 · Yazan: Claude (Eren'in oturumu) · Yeni bilgisayarda bu dosyayla devam edilir.
+Son güncelleme: 17 Aralık 2026 (Faz 6 bitti) · Yazan: Claude (Eren'in oturumu) · Yeni bir ajan ya da yeni bilgisayar bu dosyayla devam eder.
 
 ## Hedef
 Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna ait akademik bildiri. Ekip: **Eren** (kullanıcı) ve **Kenan**. Plan: `Proje_Plani.docx`, fazlar 1–8.
+
+## Yeni ajan için: kaldığımız yer (17 Aralık 2026)
+
+- **Faz 1–6 bitti.** Uygulama (RAG + gpt-6.1-terra, web arayüzü, Docker) yazıldı ve test edildi: `FAZ6_RAPOR.md`.
+- **Sıradaki iş Faz 7 (canlıya alma).** Başlamadan Eren'e sorulacaklar:
+  - hangi sunucu/ortam (en az 8 GB RAM; aşağıdaki "Bilinen sorun"a bakın);
+  - alan adı ve HTTPS;
+  - herkese açık mı, yoksa erişim kısıtlı mı (şifre/IP).
+- **Faz 8 (bildiri ve sunum) başlanmadı.** Plan tarihleri geçti (Faz 6–7: 12-12-2026, Faz 8: 06-12-2026). Hangisine öncelik verileceğini Eren'e sorun.
+- **Okuma sırası:**
+  1. bu dosya;
+  2. `FAZ6_RAPOR.md`;
+  3. `uygulama/README.md`;
+  4. `deneyler/sonuclar/faz5/ozet.md`;
+  5. `deneyler/faz5_secim_kurali.md`.
+- **Eren'in çalışma tercihi:** Türkçe yazışır. Hızlı ilerlemek ister. "Tekrar tartışmayın" denen kararları yeniden açmayın.
 
 ## Şu anki durum
 
@@ -15,10 +31,12 @@ Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna a
 | 2.3 Kalite kontrolü | ✅ Otomatik kontrol 0 hata, bağımsız ajan denetimi yapıldı, **`surumler/v1.0` donduruldu** |
 | 2.3 İnsan kontrolü | ⏳ Eren soruları okudu, "okey" dedi. Excel'e resmî ONAY yazılmadı; gerekirse `testseti/birlesik_insan_kontrol.xlsx` |
 | 2.4 Faz sonu test raporu | ⏭️ Eren'in kararıyla atlandı |
-| 3. RAG'sız baseline | ✅ Bitti (`deneyler/sonuclar/faz3/ozet.md`). 20 cevabın elle kontrolü (yargıç uyumu) bekliyor |
+| 3. RAG'sız baseline | ✅ Bitti (`deneyler/sonuclar/faz3/ozet.md`). Yargıç uyumu kontrolü 5 Aralık'ta yapıldı (20/20) |
 | 4. Retrieval karşılaştırması | ✅ Kenan (`teslim_kenan/`, 5 Aralık). Seçilen: **fıkra + multilingual-e5-large**. Faz 5 arayüzü `deneyler/faz4/ara.py`; ayrıntı ve sapmalar `deneyler/faz4/README.md` |
 | 5. RAG + model | ✅ 5 Aralık (`deneyler/sonuclar/faz5/ozet.md`). Doğruluk: DeepSeek 84,9 · Terra 82,6 · Gemma 78,5 (Faz 3: 32,6 / 47,7 / 27,3). Seçim kuralı (`deneyler/faz5_secim_kurali.md`, puanlar açılmadan yazıldı) → **gpt-6.1-terra** (Eren onayladı, tekrar tartışmayın). Yeniden çalıştırma: `py -X utf8 -I deneyler/faz5_rag.py baglam` / `sor --model hepsi`, `degerlendir.py hazirla|dogrula|birlestir --faz 5` |
-| 6–8 | Başlanmadı |
+| 6. Yazılım | ✅ 17 Aralık (`FAZ6_RAPOR.md`). FastAPI + arayüz + Qdrant + SQLite, `docker compose up -d --build` → http://127.0.0.1:8000. Arama 100/100 soruda Faz 5 bağlamıyla aynı; testler geçti |
+| **7. Canlıya alma** | **▶️ SIRADAKİ İŞ** (aşağıdaki Faz 6 notlarına bakın) |
+| 8. Bildiri ve sunum | Başlanmadı (plan tarihi 06-12-2026 geçti) |
 
 ## Yeni bilgisayarda kurulum
 
@@ -31,6 +49,7 @@ python -X utf8 -I araclar/soru_dogrula.py --birlesik         # Hata: 0 demeli
 ```
 
 - Windows'ta `python` yerine `py` kullanılabilir.
+- Uygulama (Faz 6) için: kökte `.env.example`'ı `.env` olarak kopyalayıp `OPENAI_API_KEY` yazın, sonra `docker compose up -d --build`. İlk açılışta model (~2,2 GB) indirilir ve 1.684 chunk kodlanır; bu makinede ~45 dk sürdü. Ayrıntı: `uygulama/README.md`.
 - `.gitattributes` dosyasındaki `* -text` ayarı satır sonu dönüşümünü kapatır. Bunu silmeyin; silinirse dondurulmuş dosyaların SHA-256 özetleri bozulur.
 
 ## Önemli kararlar (tekrar tartışmayın)
@@ -70,8 +89,106 @@ Notlar: Terra `temperature` kabul etmiyor (varsayılan 1); DeepSeek düşünme m
 
 **Açık işler:**
 1. ✅ Yargıç uyumu (5 Aralık): Faz 5'ten dengeli 20 öğe (`deneyler/insan_kontrol.py`, `sonuclar/faz5/insan_kontrol/`); Eren 20/20 Claude kararını doğru buldu (%100; %95 güven aralığının alt sınırı ≈ %83). Kontrolcü Claude puanını görerek karar verdi: bildiride "insan doğrulaması" diye yazılır, bağımsız puanlama denmez.
-2. Faz 5: `deneyler/faz4/ara.py` (`ara_toplu(sorular, k=5)`) ile ilk 5 chunk modele verilir, aynı 100 soru, aynı yargıç süreci + sadakat. Faz 4 kararı (tekrar tartışmayın): Kenan'ın sonuçlarına güvenildi, testler yeniden koşulmadı; EmbeddingGemma kapsam dışı.
-3. `Proje_Plani.docx` 3.3 ve 5.1 satırları güncellenmeli (eleme yok, 3 model devam).
+2. ✅ Faz 5 yapıldı (5 Aralık). Faz 4 kararı (tekrar tartışmayın): Kenan'ın sonuçlarına güvenildi, testler yeniden koşulmadı; EmbeddingGemma kapsam dışı.
+3. `Proje_Plani.docx` 3.3 ve 5.1 satırları güncellenmeli (eleme yok, 3 model devam). Hâlâ açık; aşağıdaki "Açık işler"e bakın.
+
+## Faz 6 özeti (17 Aralık 2026)
+
+**Ne yapıldı** (bu oturumda, Eren'in onayıyla):
+- Bu bilgisayardaki klon 7 commit gerideydi; `git pull` ile güncellendi.
+- **6.1 API ve arayüz (FastAPI):**
+  - `POST /api/sor` → cevap + 5 kaynak (belge, madde, fıkra, sayfa, metin, resmî metin bağlantısı);
+  - `POST /api/geri-bildirim` (1 / -1 + isteğe bağlı yorum);
+  - `GET /api/belgeler`;
+  - `GET /api/saglik`;
+  - `/docs` (Swagger);
+  - `/` tek sayfalık Türkçe arayüz (`uygulama/statik/`). Cevaptaki `[Kaynak N]` tıklanınca ilgili kart açılır.
+- **6.2 Veritabanı:**
+  - Qdrant 1.20.4: koleksiyon `mevzuat_fikra_e5large_<parmak_izi>`, 1.684 nokta, 1.024 boyut, kosinüs, `exact=True`.
+  - SQLite: `sorgular` ve `geri_bildirim` tabloları. Tasarım: `uygulama/VERITABANI.md`.
+- **6.3 Docker:**
+  - konteynerler: `api` (python:3.13-slim, CPU torch, root olmayan kullanıcı) ve `qdrant`;
+  - volume'lar: `hf_onbellek`, `embedding_onbellek`, `uygulama_veri`, `qdrant_veri`;
+  - port yalnızca `127.0.0.1:8000`; `TZ=Europe/Istanbul`.
+- **6.4 Testler:** sonuçlar `FAZ6_RAPOR.md`'de.
+
+| Test | Sonuç |
+|---|---|
+| Birim (`testler/test_birim.py`) | 16/16 |
+| Entegrasyon (`testler/test_entegrasyon.py`) | 5/5. **Qdrant araması 100/100 soruda Faz 5'te modele verilen ilk 5 fıkrayla aynı ve aynı sırada.** Madde düzeyinde Hit@5 83/86 = 0,965 |
+| Canlı (`testler/test_canli.py`, gerçek Terra) | 2/2: E001 doğru, cevapsız E041'de uydurma yok |
+| Smoke (`testler/smoke.py`, Docker) | 8/8, üç kez |
+| Tarayıcıda arayüz | Cevap, kaynak kartları, resmî metin bağlantısı çalışıyor |
+
+**Dosyalar:**
+
+| Yol | İş |
+|---|---|
+| `uygulama/ayarlar.py` | Ortam değişkeni / `.env` okuma, sabitler (model, k=5, koleksiyon adı) |
+| `uygulama/rag.py` | Soru → arama → Terra → cevap. İstem `faz5_rag`'dan, model ayarı `faz3_baseline.MODELLER`'den içe aktarılır |
+| `uygulama/arama.py` | Qdrant koleksiyonunu kurar/arar. Vektörler `deneyler/faz4/ara.py` ile üretilir |
+| `uygulama/kayit.py` | SQLite şeması ve yazma |
+| `uygulama/api.py` | FastAPI uç noktaları, açılış (Qdrant hazırlığı + 6 ısınma araması) |
+| `uygulama/statik/` | `index.html`, `stil.css`, `uygulama.js` |
+| `testler/` | Birim, entegrasyon, canlı, smoke testleri; `pytest.ini` kökte |
+| `deneyler/faz4/ara.py` | Yalnızca iki genel fonksiyon eklendi: `soru_vektorleri`, `chunk_vektorleri`. Davranış değişmedi |
+
+**Kararlar (tekrar tartışmayın):**
+- Uygulama istem, kaynak biçimi ve model ayarlarını deney betiklerinden içe aktarır, kopyalamaz. Bu sayede Faz 5 sonucu (doğruluk 82,6, sadakat %100) uygulama için de geçerlidir. Bu dosyalar değişirse Faz 5 sonucu geçersiz olur.
+- Vektörler fp32 kalır; fp16, Faz 4/5 vektörlerini değiştirir.
+- Qdrant'ta `exact=True`.
+- Kişi bilgisi (IP, oturum) tutulmaz; yalnızca soru metni saklanır.
+
+**Git'te olmayan, bu bilgisayarda duran şeyler** (yeni bilgisayarda yeniden oluşur):
+- `.env`: Eren'in OpenAI anahtarı. Ajan anahtarı sohbette istemesin; Eren dosyaya kendisi yazar.
+- `.venv/`: Python 3.13, torch 2.15.0+cpu ve `uygulama/requirements.txt`. `pip` bağımlılık çözümünde iki kez takıldı, bunun yerine şu kullanılmalı:
+  ```
+  uv pip install --python .venv/Scripts/python.exe -r uygulama/requirements.txt pytest httpx
+  ```
+- `deneyler/faz4/onbellek/e5large_fikra_f6dc57c14125de68.npy`: chunk vektörleri; Docker volume'undan kopyalandı.
+- Docker volume'ları:
+  - içerik: model, vektörler, Qdrant verisi, SQLite;
+  - SQLite'ta 4 test sorgusu var; ilk ikisi UTC zamanlı, sonra TZ ayarlandı;
+  - konteynerler `docker compose up -d` ile ayakta bırakıldı; durdurmak için `docker compose down`.
+
+**Bilinen sorun: arama gecikmesi.**
+- **Belirti:** Bu bilgisayarda (7,4 GB RAM, Docker'a 3,5 GB) uygulama boşta kaldıktan sonraki ilk aramada soru kodlaması 6–16 sn sürüyor; sıcakken ~1 sn. Model cevabı 4–9 sn.
+- **Neden:** Bellek. fp32 e5-large tek başına 2,2 GB.
+- **Denenenler:**
+  - Ağırlıkları mmap yerine normal belleğe kopyalamak çözmedi.
+  - Açılıştaki 6 ısınma araması yalnızca açılıştan hemen sonraki gecikmeyi azaltıyor.
+  - Windows'ta doğrudan çalıştırınca da kodlama 2,6–3,6 sn.
+- **Sonuç:** Faz 7 sunucusu ≥ 8 GB RAM olmalı (API konteynerine ≥ 4 GB). Sunucuda tek sorunun kodlanmasının saniyenin altında kalması beklenir; Faz 7'de ölçülmeli.
+
+**Faz 7 için yapılacaklar** (Plan: 7.1 yayına hazırlık, 7.2 dağıtım, 7.3 gerçek kullanıcıyla doğrulama, 7.4 smoke testleri):
+1. Sunucu ve erişim kararları Eren'den alınır (yukarıdaki "Yeni ajan için" bölümü).
+2. HTTPS ters vekil sunucu (ör. Caddy/Nginx) ve istek sınırı eklenir. Şu an kimlik doğrulama yok.
+   - Uygulamayı dışarıya açmadan önce bunlar şart, çünkü her soru OpenAI maliyeti doğurur.
+   - `docker-compose.yml`'deki `127.0.0.1:8000` port bağlaması yalnızca vekil sunucu üzerinden açılmalı.
+3. Sunucuda smoke testi:
+   ```
+   py -X utf8 -I testler/smoke.py --url https://...
+   ```
+   Süre ölçümü yapılır, arama gecikmesi kontrol edilir.
+4. Gerçek kullanıcı denemesi (7.3):
+   - SQLite `sorgular` + `geri_bildirim` tabloları bu denemenin verisidir;
+   - yedeklemek için: `docker compose cp api:/app/veri/kayitlar.sqlite3 .`;
+   - KVKK: kullanıcılar soruya kişisel bilgi yazabilir, kayıtlar paylaşılmadan önce gözden geçirilmeli.
+5. Doğrulama ve test raporu `FAZ7_RAPOR.md` olarak yazılır.
+
+## Açık işler (bütün proje)
+
+1. **Faz 7:** yukarıda.
+2. **Faz 8 bildiri:**
+   - Sonuçlar hazır: Faz 3, 4, 5 özetleri ve `FAZ6_RAPOR.md`.
+   - Yargıç uyumu için bildiride "insan doğrulaması" yazılır, "bağımsız puanlama" denmez.
+   - Faz 4 sapmaları `deneyler/faz4/README.md`'de; bildiride not edilmeli.
+   - `Doğal dil makale.docx` kökte duruyor, içeriği bu oturumda incelenmedi.
+3. **Proje planı:** `Proje_Plani.docx` 3.3 ve 5.1 satırları güncellenmeli (Faz 3'te eleme yok, 3 model devam etti).
+4. **2.3 insan kontrolü:** Excel'e resmî ONAY yazılmadı; Eren sözlü "okey" dedi.
+5. **Planda yapılmadan kalan maddeler:**
+   - 5.3 agentic deneyi (isteğe bağlı, yapılmadı);
+   - 5.4 uçtan uca pipeline testleri: Faz 6 testleri bunu büyük ölçüde karşılıyor.
 
 ## Araçlar
 | Betik | İş |
@@ -90,4 +207,4 @@ Notlar: Terra `temperature` kabul etmiyor (varsayılan 1); DeepSeek düşünme m
 - **Ayrı yayımlanan ekler:** Kredi Yönetmeliği Ek-1 ve Mevduat Yönetmeliği eki korpusta yok (müşteri sorularıyla ilgisi düşük).
 
 ## Raporlar
-`FAZ2_EREN_RAPOR.md` · `BIRLESTIRME_RAPORU.md` · `testseti/eren_denetim_raporu.md` · `testseti/*_kalite_raporu.md` · `korpus/*/istatistik.md`
+`FAZ2_EREN_RAPOR.md` · `BIRLESTIRME_RAPORU.md` · `testseti/eren_denetim_raporu.md` · `testseti/*_kalite_raporu.md` · `korpus/*/istatistik.md` · `deneyler/sonuclar/faz3/ozet.md` · `deneyler/faz4/README.md` · `teslim_kenan/kodlar/README.md` · `deneyler/sonuclar/faz5/ozet.md` · `FAZ6_RAPOR.md`
