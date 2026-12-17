@@ -1,6 +1,6 @@
 # HANDOFF — Bankacılık Mevzuatı RAG Projesi
 
-Son güncelleme: 17 Aralık 2026 (Faz 6 bitti) · Yazan: Claude (Eren'in oturumu) · Yeni bir ajan ya da yeni bilgisayar bu dosyayla devam eder.
+Son güncelleme: 17 Aralık 2026 (Faz 6 + sohbet arayüzü v2) · Yazan: Claude (Eren'in oturumu) · Yeni bir ajan ya da yeni bilgisayar bu dosyayla devam eder.
 
 ## Hedef
 Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna ait akademik bildiri. Ekip: **Eren** (kullanıcı) ve **Kenan**. Plan: `Proje_Plani.docx`, fazlar 1–8.
@@ -8,6 +8,7 @@ Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna a
 ## Yeni ajan için: kaldığımız yer (17 Aralık 2026)
 
 - **Faz 1–6 bitti.** Uygulama (RAG + gpt-6.1-terra, web arayüzü, Docker) yazıldı ve test edildi: `FAZ6_RAPOR.md`.
+- **Aynı gün sohbet arayüzü (v2) eklendi** (commit `a84e503`). React arayüzü, streaming, geçmiş sohbetler, bağlam göstergesi ve otomatik sıkıştırma var. Ayrıntı aşağıda, "Sohbet arayüzü (v2)" bölümünde.
 - **Sıradaki iş Faz 7 (canlıya alma).** Başlamadan Eren'e sorulacaklar:
   - hangi sunucu/ortam (en az 8 GB RAM; aşağıdaki "Bilinen sorun"a bakın);
   - alan adı ve HTTPS;
@@ -15,7 +16,7 @@ Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna a
 - **Faz 8 (bildiri ve sunum) başlanmadı.** Plan tarihleri geçti (Faz 6–7: 12-12-2026, Faz 8: 06-12-2026). Hangisine öncelik verileceğini Eren'e sorun.
 - **Okuma sırası:**
   1. bu dosya;
-  2. `FAZ6_RAPOR.md`;
+  2. `FAZ6_RAPOR.md` ve bu dosyadaki "Sohbet arayüzü (v2)" bölümü;
   3. `uygulama/README.md`;
   4. `deneyler/sonuclar/faz5/ozet.md`;
   5. `deneyler/faz5_secim_kurali.md`.
@@ -34,7 +35,7 @@ Türk bankacılık mevzuatı üzerinde **kaynak atıflı RAG** sistemi ve buna a
 | 3. RAG'sız baseline | ✅ Bitti (`deneyler/sonuclar/faz3/ozet.md`). Yargıç uyumu kontrolü 5 Aralık'ta yapıldı (20/20) |
 | 4. Retrieval karşılaştırması | ✅ Kenan (`teslim_kenan/`, 5 Aralık). Seçilen: **fıkra + multilingual-e5-large**. Faz 5 arayüzü `deneyler/faz4/ara.py`; ayrıntı ve sapmalar `deneyler/faz4/README.md` |
 | 5. RAG + model | ✅ 5 Aralık (`deneyler/sonuclar/faz5/ozet.md`). Doğruluk: DeepSeek 84,9 · Terra 82,6 · Gemma 78,5 (Faz 3: 32,6 / 47,7 / 27,3). Seçim kuralı (`deneyler/faz5_secim_kurali.md`, puanlar açılmadan yazıldı) → **gpt-6.1-terra** (Eren onayladı, tekrar tartışmayın). Yeniden çalıştırma: `py -X utf8 -I deneyler/faz5_rag.py baglam` / `sor --model hepsi`, `degerlendir.py hazirla|dogrula|birlestir --faz 5` |
-| 6. Yazılım | ✅ 17 Aralık (`FAZ6_RAPOR.md`). FastAPI + arayüz + Qdrant + SQLite, `docker compose up -d --build` → http://127.0.0.1:8000. Arama 100/100 soruda Faz 5 bağlamıyla aynı; testler geçti |
+| 6. Yazılım | ✅ 17 Aralık (`FAZ6_RAPOR.md`). FastAPI + Qdrant + SQLite, `docker compose up -d --build` → http://127.0.0.1:8000. Arama 100/100 soruda Faz 5 bağlamıyla aynı; testler geçti. **v2:** React sohbet arayüzü (`arayuz/`, `uygulama/sohbet.py`); eski tek soruluk sayfa `/klasik` |
 | **7. Canlıya alma** | **▶️ SIRADAKİ İŞ** (aşağıdaki Faz 6 notlarına bakın) |
 | 8. Bildiri ve sunum | Başlanmadı (plan tarihi 06-12-2026 geçti) |
 
@@ -49,7 +50,7 @@ python -X utf8 -I araclar/soru_dogrula.py --birlesik         # Hata: 0 demeli
 ```
 
 - Windows'ta `python` yerine `py` kullanılabilir.
-- Uygulama (Faz 6) için: kökte `.env.example`'ı `.env` olarak kopyalayıp `OPENAI_API_KEY` yazın, sonra `docker compose up -d --build`. İlk açılışta model (~2,2 GB) indirilir ve 1.684 chunk kodlanır; bu makinede ~45 dk sürdü. Ayrıntı: `uygulama/README.md`.
+- Uygulama (Faz 6) için: kökte `.env.example`'ı `.env` olarak kopyalayıp `OPENAI_API_KEY` yazın, sonra `docker compose up -d --build`. React arayüzü imaj içinde derlenir; yalnızca arayüz geliştirirken `cd arayuz; npm install` gerekir. İlk açılışta model (~2,2 GB) indirilir ve 1.684 chunk kodlanır; bu makinede ~45 dk sürdü. Ayrıntı: `uygulama/README.md`.
 - `.gitattributes` dosyasındaki `* -text` ayarı satır sonu dönüşümünü kapatır. Bunu silmeyin; silinirse dondurulmuş dosyaların SHA-256 özetleri bozulur.
 
 ## Önemli kararlar (tekrar tartışmayın)
@@ -175,6 +176,68 @@ Notlar: Terra `temperature` kabul etmiyor (varsayılan 1); DeepSeek düşünme m
    - yedeklemek için: `docker compose cp api:/app/veri/kayitlar.sqlite3 .`;
    - KVKK: kullanıcılar soruya kişisel bilgi yazabilir, kayıtlar paylaşılmadan önce gözden geçirilmeli.
 5. Doğrulama ve test raporu `FAZ7_RAPOR.md` olarak yazılır.
+6. **Sohbet arayüzü için kullanıcı ayrımı:** Şu an bütün sohbetler herkese aynı listede görünüyor. Dışarı açmadan önce kullanıcı ya da oturum bazlı ayrım gerekir (aşağıya bakın).
+
+## Sohbet arayüzü (v2, 17 Aralık 2026, commit `a84e503`)
+
+**Neden yapıldı:** Eren eski arayüzü yetersiz buldu. İki sorun vardı: "merhaba" yazınca bile mevzuat araması yapılıyordu, ve sohbet hissi yoktu. İstenenler: modern React ön yüz, streaming, geçmiş sohbetlere dönüp devam edebilme, mesajları hatırlama, bağlam dolunca sıkıştırma ve bağlam doluluğunun görünmesi ("Claude Code / Hermes gibi").
+
+**Dosyalar:**
+
+| Yol | İş |
+|---|---|
+| `arayuz/` | React 19 + Vite + Tailwind 4 + TypeScript. Bileşenler `src/components/` altında: kenar çubuğu, mesaj, kaynak listesi, bağlam göstergesi, yazma kutusu, boş ekran. API ve SSE okuma `src/api.ts`'te. `npm run dev` (5173, /api → 8000), `npm run build` → `dist/` |
+| `uygulama/sohbet.py` | Bir sohbet turunu yönetir. Olay akışı (SSE) üretir: `durum`, `arama`, `kaynaklar`, `sikistirma`, `parca`, `bitti`, `hata` |
+| `uygulama/baglam.py` | tiktoken `o200k_base` ile token sayımı, modele gidecek mesajların kurulması, sıkıştırma kararı |
+| `uygulama/kayit.py` | Yeni `sohbetler` ve `mesajlar` tabloları (eski veritabanına sütun ekleyen geçiş dahil). Şema `uygulama/VERITABANI.md`'de |
+| `uygulama/api.py` | `/api/sohbetler` uç noktaları (liste, oluştur, oku, adlandır, sil, `/mesaj` SSE, `/sikistir`); `/` → React, `/s/<id>` → React, `/klasik` → eski sayfa. `/api/sor` aynen duruyor |
+| `Dockerfile` | İki aşamalı: node:24-slim React'i derler, Python imajına `arayuz/dist` kopyalanır. İmaj adı `mevzuat-soru-cevap:2.0`. tiktoken kodlaması derlemede indirilir |
+| `testler/test_sohbet.py` | Sohbet testleri; `testler/smoke.py`'ye sohbet akışı eklendi |
+
+**Bir tur nasıl işler** (`SohbetServisi.mesaj_gonder`):
+1. **Bağlam kontrolü:** Bu turun kaynaklarıyla (`KAYNAK_PAYI` = 3.000 token) bağlam `BAGLAM_PENCERESI` × %75'i (32.000 × 0,75) aşacaksa, eski mesajlar önce özetlenir.
+   - Son 4 mesaj korunur; yetmezse son 2 mesaj korunur.
+   - Özet `rol='ozet'` olan bir mesaj olarak kullanıcı mesajından önce yazılır; arayüzde ayraç olarak görünür.
+2. **Kullanıcı mesajı kaydedilir.**
+3. **Yönlendirme:**
+   - Açık selamlaşma ve teşekkür mesajları (`kucuk_konusma` regex'i) model çağrısı yapılmadan tanınır.
+   - Diğer mesajlarda hızlı bir çağrı yapılır (`reasoning_effort=none`, JSON şeması). Çıktısı: `arama_gerekli`, `sorgu` (takip sorusunu tek başına anlaşılır hâle getirir), `baslik`.
+4. **Arama:**
+   - Sohbette henüz arama yapılmadıysa sorgu kullanıcının kendi cümlesidir (Faz 5 ile aynı) ve yönlendirmeyle paralel başlar.
+   - Sonraki turlarda yönlendirmenin yeniden yazdığı sorgu kullanılır.
+   - Kaynak kartları cevaptan önce gönderilir.
+5. **Cevap:**
+   - Mevzuat turunda: Faz 5 sistem istemi + varsa özet + özetten sonraki geçmiş + Faz 5 biçiminde "Mevzuat kaynakları: … Soru: …", Faz 5 model ayarlarıyla, akışlı.
+   - Arama yapılmayan turda: `SOHBET_ISTEMI`, akıl yürütme kapalı (hızlı).
+   - Eski turların kaynak metinleri modele taşınmaz.
+6. **Kayıt:** Cevap `mesajlar` ve `sorgular` tablolarına yazılır; geri bildirim `sorgu_id` ile bağlanır. Durdurulan cevap yarım metniyle `durum='durduruldu'` olarak saklanır.
+7. **Başlık:** Kullanıcı elle değiştirmediyse (`baslik_elle = 0`) ilk mevzuat sorusundan üretilir.
+
+**Kararlar (tekrar tartışmayın):**
+- **Araç çağırma yerine ayrı yönlendirme çağrısı:** gpt-6.1-terra, Chat Completions'ta araç çağırmayı yalnızca `reasoning_effort='none'` ile kabul ediyor (HTTP 400). Faz 5 cevapları ise akıl yürütme açıkken üretildi. Mevzuat cevabını Faz 5 ayarlarıyla üretmek için yönlendirme ayrı bir çağrı yapıldı.
+- **Faz 5 ile aynılık:** Geçmişi olmayan bir sohbetin ilk mevzuat sorusunda modele giden mesajlar Faz 5'tekiyle birebir aynı (`test_ilk_soru_faz5_ile_birebir_ayni`). Faz 5 doğruluğu bu durumda geçerli; **çok turlu sohbetler ölçülmedi.** Bildiride böyle yazılmalı.
+- **Bağlam bütçesi:** 32.000 token, modelin teknik sınırı değil, maliyet ve gecikme bütçesidir. `ayarlar.py`'de değiştirilebilir.
+
+**Ölçümler** (bu bilgisayar, Docker, smoke testi):
+
+| Mesaj | İlk kelime | Toplam |
+|---|---|---|
+| "merhaba" | 2,3 sn | 2,7 sn |
+| İlk mevzuat sorusu | 8,9 sn | 12,1 sn |
+| Takip sorusu | 10–12 sn | 13–15 sn |
+
+- Gecikmenin çoğu modelin akıl yürütmesi (~9 sn), yönlendirme çağrısı (2–5 sn) ve bu makinedeki yavaş arama.
+- Arayüz bu sürede adımları canlı gösteriyor.
+
+**Testler:**
+- `pytest -m "not entegrasyon"`: 35/35.
+- `testler/smoke.py`: 15/15. Sohbette selamlaşma, soru ve takip sorusu kontrol ediliyor.
+- Tarayıcıda denendi: geçmiş sohbet, kaynak kartları, bağlam göstergesi, tema. Konsolda hata yok.
+
+**Açık kalanlar:**
+- **Kullanıcı ayrımı yok:** Herkes bütün sohbetleri görüyor. Faz 7'de en basit çözüm: tarayıcıda rastgele bir oturum kimliği (çerez) üretip `sohbetler` tablosuna `oturum` sütunu eklemek ve listeyi bu sütuna göre süzmek. Ya da giriş sistemi kurmak.
+- **Çok turlu doğruluk ölçülmedi.** İstenirse 100 sorudan takip soruları türetilip değerlendirilebilir.
+- **[Kaynak N] rozetleri:** Arayüzde tıklanabilir rozet olarak hazır, ama Faz 5 istemi modelden bunu istemiyor; model genelde cevap sonunda "Kaynaklar:" satırı yazıyor. İstem değişirse Faz 5 sonucu geçersiz olur.
 
 ## Açık işler (bütün proje)
 
