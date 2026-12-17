@@ -1,4 +1,4 @@
-# Faz 6: docker compose up -d --build
+# Faz 6 (sohbet arayüzü): docker compose up -d --build
 # Arayüz: http://127.0.0.1:8000   ·   API belgeleri: http://127.0.0.1:8000/docs
 services:
   qdrant:
@@ -10,7 +10,7 @@ services:
 
   api:
     build: .
-    image: mevzuat-soru-cevap:1.0
+    image: mevzuat-soru-cevap:2.0
     restart: unless-stopped
     depends_on:
       - qdrant

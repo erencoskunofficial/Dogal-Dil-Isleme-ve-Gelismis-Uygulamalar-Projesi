@@ -7,6 +7,7 @@ Yalnızca standart kütüphane kullanır. Bir kontrol başarısız olursa çık�
 """
 import argparse
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -15,14 +16,30 @@ import urllib.request
 SORU = "Kredi kartı asgari ödeme tutarı süresinde ödenmezse ne olur?"
 
 
-def istek(url, yol, govde=None, zaman_asimi=180):
+def istek(url, yol, govde=None, zaman_asimi=180, method=None):
     veri = json.dumps(govde).encode("utf-8") if govde is not None else None
-    req = urllib.request.Request(url + yol, data=veri, headers={"Content-Type": "application/json"})
+    req = urllib.request.Request(url + yol, data=veri, headers={"Content-Type": "application/json"}, method=method)
     try:
         with urllib.request.urlopen(req, timeout=zaman_asimi) as r:
             return r.status, r.read().decode("utf-8")
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode("utf-8", "replace")
+
+
+def sohbet_akisi(url, sid, mesaj, t0):
+    """SSE olaylarını okur; (olaylar, ilk metin parçasına kadar geçen sn) döndürür."""
+    req = urllib.request.Request(f"{url}/api/sohbetler/{sid}/mesaj", data=json.dumps({"icerik": mesaj}).encode(),
+                                 headers={"Content-Type": "application/json"})
+    olaylar, ilk = [], None
+    with urllib.request.urlopen(req, timeout=240) as r:
+        for satir in r:
+            satir = satir.decode("utf-8").strip()
+            if satir.startswith("data: "):
+                o = json.loads(satir[6:])
+                if o["tur"] == "parca" and ilk is None:
+                    ilk = time.time() - t0
+                olaylar.append(o)
+    return olaylar, ilk or 0.0
 
 
 def main():
@@ -44,9 +61,12 @@ def main():
     kontrol("Qdrant koleksiyonu 1.684 chunk", saglik.get("chunk_sayisi") == 1684)
 
     kod, govde = istek(a.url, "/")
-    kontrol("GET / (arayüz)", kod == 200 and "Bankacılık Mevzuatı Soru-Cevap" in govde)
-    kod, _ = istek(a.url, "/statik/uygulama.js")
-    kontrol("GET /statik/uygulama.js", kod == 200)
+    kontrol("GET / (React arayüzü)", kod == 200 and "Mevzuat Asistanı" in govde and "/assets/" in govde)
+    js = re.search(r'src="(/assets/[^"]+\.js)"', govde)
+    kod, _ = istek(a.url, js.group(1)) if js else (0, "")
+    kontrol("GET /assets/*.js", kod == 200)
+    kod, govde = istek(a.url, "/klasik")
+    kontrol("GET /klasik (eski arayüz)", kod == 200 and "Bankacılık Mevzuatı Soru-Cevap" in govde)
 
     kod, govde = istek(a.url, "/api/belgeler")
     kontrol("GET /api/belgeler (13 belge)", kod == 200 and len(json.loads(govde)) == 13)
@@ -65,6 +85,27 @@ def main():
             print("\nCevap:\n" + d["cevap"] + "\n")
             kod, _ = istek(a.url, "/api/geri-bildirim", {"sorgu_id": d["sorgu_id"], "deger": 1})
             kontrol("POST /api/geri-bildirim", kod == 201)
+
+        # Sohbet: selamlaşma (arama yok) → mevzuat sorusu (arama + akış) → takip sorusu (geçmiş)
+        kod, govde = istek(a.url, "/api/sohbetler", {})
+        sid = json.loads(govde)["id"] if kod == 201 else None
+        kontrol("POST /api/sohbetler", bool(sid))
+        if sid:
+            for ad, mesaj, arama_beklenir in [("selamlaşma", "merhaba", False), ("mevzuat sorusu", SORU, True),
+                                              ("takip sorusu", "peki banka kartım da kapanır mı?", True)]:
+                t0 = time.time()
+                olaylar, ilk_parca = sohbet_akisi(a.url, sid, mesaj, t0)
+                turler = [o["tur"] for o in olaylar]
+                arama = next((o["sorgu"] for o in olaylar if o["tur"] == "arama"), None)
+                kontrol(f"Sohbet akışı: {ad}",
+                        turler[-1:] == ["bitti"] and turler.count("parca") > 1 and ("kaynaklar" in turler) == arama_beklenir,
+                        f"ilk kelime {ilk_parca:.1f} sn · toplam {time.time() - t0:.1f} sn · {turler.count('parca')} parça"
+                        + (f" · sorgu: {arama}" if arama else "") + f" · bağlam %{olaylar[-1].get('baglam', {}).get('oran', 0) * 100:.0f}")
+            kod, govde = istek(a.url, f"/api/sohbetler/{sid}")
+            d = json.loads(govde) if kod == 200 else {}
+            kontrol("GET /api/sohbetler/{id} (6 mesaj kayıtlı)", len(d.get("mesajlar", [])) == 6)
+            kod, _ = istek(a.url, f"/api/sohbetler/{sid}", method="DELETE")
+            kontrol("DELETE /api/sohbetler/{id}", kod == 204)
 
     print(f"\n{sum(sonuclar)}/{len(sonuclar)} kontrol geçti.")
     sys.exit(0 if all(sonuclar) else 1)

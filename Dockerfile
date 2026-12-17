@@ -1,11 +1,22 @@
-# Faz 6: Bankacılık mevzuatı soru-cevap API'si ve arayüzü (CPU).
+# Faz 6: Bankacılık mevzuatı sohbet asistanı (API + React arayüzü, CPU).
+
+# --- 1. aşama: React arayüzünü derle -------------------------------------------------------
+FROM node:24-slim AS arayuz
+WORKDIR /arayuz
+COPY arayuz/package.json arayuz/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY arayuz/ ./
+RUN npm run build
+
+# --- 2. aşama: Python uygulaması ------------------------------------------------------------
 FROM python:3.13-slim
 
 ENV PYTHONUNBUFFERED=1 \
     PYTHONUTF8=1 \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
-    HF_HOME=/home/app/.cache/huggingface
+    HF_HOME=/home/app/.cache/huggingface \
+    TIKTOKEN_CACHE_DIR=/opt/tiktoken
 
 RUN useradd --create-home --uid 1000 app
 WORKDIR /app
@@ -13,7 +24,8 @@ WORKDIR /app
 # torch'un CPU sürümü (CUDA'lı sürüm imajı birkaç GB büyütür)
 COPY uygulama/requirements.txt /tmp/requirements.txt
 RUN pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu \
- && pip install -r /tmp/requirements.txt
+ && pip install -r /tmp/requirements.txt \
+ && python -c "import tiktoken; tiktoken.get_encoding('o200k_base')"
 
 # Yalnızca uygulamanın okuduğu dosyalar (ölçülen hattın parçaları + dondurulmuş veri)
 COPY deneyler/faz3_baseline.py deneyler/faz5_rag.py deneyler/
@@ -22,6 +34,7 @@ COPY teslim_kenan/chunks/chunks_son_hal/chunks_fikra.jsonl teslim_kenan/chunks/c
 COPY surumler/v1.0/korpus/eren/belgeler.json surumler/v1.0/korpus/eren/
 COPY surumler/v1.0/korpus/kenan/belgeler.json surumler/v1.0/korpus/kenan/
 COPY uygulama/ uygulama/
+COPY --from=arayuz /arayuz/dist arayuz/dist/
 
 # Volume bağlanacak klasörler, app kullanıcısına ait olsun
 RUN mkdir -p /app/veri /app/deneyler/faz4/onbellek /home/app/.cache/huggingface \

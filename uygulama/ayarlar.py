@@ -22,6 +22,14 @@ K = 5                             # Faz 5'te modele verilen fıkra sayısı
 KOLEKSIYON = "mevzuat_fikra_e5large"
 SORU_MAKS_KARAKTER = 1000
 
+# Sohbet bağlamı (sohbet.py, baglam.py). Pencere modelin teknik sınırı değil, bir sohbetin modele
+# taşıyacağı bütçedir: maliyeti ve gecikmeyi sınırlar. Doluluk eşiği aşılınca eski mesajlar özetlenir.
+BAGLAM_PENCERESI = 32_000         # token
+SIKISTIRMA_ESIGI = 0.75           # pencerenin bu oranı dolunca otomatik sıkıştırma
+KAYNAK_PAYI = 3_000               # o turda eklenecek 5 fıkra için ayrılan tahmini token
+KORUNAN_SON_MESAJ = 4             # sıkıştırmada özetlenmeyen son mesaj sayısı (2 tur)
+YONLENDIRME_GECMIS = 6            # yönlendirme çağrısına giden son mesaj sayısı
+
 
 @lru_cache(maxsize=1)
 def _env_dosyasi() -> dict:

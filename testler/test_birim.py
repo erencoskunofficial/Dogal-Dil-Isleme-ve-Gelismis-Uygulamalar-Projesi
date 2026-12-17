@@ -86,8 +86,12 @@ def test_kaynak_karti_alanlari(istemci, faz5_baglam):
 # --- API --------------------------------------------------------------------------------
 
 def test_ana_sayfa_ve_statik(istemci):
+    from uygulama.api import ARAYUZ
     r = istemci.get("/")
-    assert r.status_code == 200 and "Bankacılık Mevzuatı Soru-Cevap" in r.text
+    beklenen = "Mevzuat Asistanı" if (ARAYUZ / "index.html").exists() else "Bankacılık Mevzuatı Soru-Cevap"
+    assert r.status_code == 200 and beklenen in r.text
+    assert "Bankacılık Mevzuatı Soru-Cevap" in istemci.get("/klasik").text      # eski arayüz
+    assert istemci.get("/s/" + "a" * 32).status_code == 200                       # sohbet bağlantısı
     assert istemci.get("/statik/uygulama.js").status_code == 200
     assert istemci.get("/statik/stil.css").status_code == 200
 
@@ -144,7 +148,7 @@ def test_model_hatasi_502_ve_kayit(sorular, faz5_baglam, kayitci):
         r = c.post("/api/sor", json={"soru": "Herhangi bir soru"})
     assert r.status_code == 502
     assert "HTTP 503" not in r.text                       # iç hata kullanıcıya sızmaz
-    assert kayitci.sayac() == {"sorgu": 1, "hatali_sorgu": 1, "geri_bildirim": 0}
+    assert kayitci.sayac() == {"sorgu": 1, "hatali_sorgu": 1, "geri_bildirim": 0, "sohbet": 0}
 
 
 def test_anahtar_yoksa_503(sorular, faz5_baglam, kayitci):

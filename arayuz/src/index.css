@@ -1,0 +1,60 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-marka-50: #f0fdfa;
+  --color-marka-100: #ccfbf1;
+  --color-marka-200: #99f6e4;
+  --color-marka-400: #2dd4bf;
+  --color-marka-500: #14b8a6;
+  --color-marka-600: #0d9488;
+  --color-marka-700: #0f766e;
+  --color-marka-800: #115e59;
+  --color-marka-900: #134e4a;
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-white text-slate-800 antialiased dark:bg-[#0b1220] dark:text-slate-200;
+  font-feature-settings: "cv11", "ss01";
+}
+
+/* İnce kaydırma çubuğu */
+* { scrollbar-width: thin; scrollbar-color: rgb(148 163 184 / .35) transparent; }
+
+/* Akış sırasında yazının sonundaki imleç */
+.imlec::after {
+  content: "";
+  display: inline-block;
+  width: .5ch;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: .7;
+  animation: yanip-son 1s steps(2, start) infinite;
+}
+@keyframes yanip-son { to { visibility: hidden; } }
+
+/* "Düşünüyor" yazısı üzerinde ışık geçişi */
+.parilti {
+  background: linear-gradient(90deg, currentColor 0%, currentColor 40%, rgb(45 212 191) 50%, currentColor 60%, currentColor 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: parilti 2.2s linear infinite;
+}
+@keyframes parilti { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+.belir { animation: belir .25s ease-out both; }
+@keyframes belir { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .imlec::after, .parilti, .belir { animation: none; }
+  .parilti { -webkit-text-fill-color: currentColor; }
+}

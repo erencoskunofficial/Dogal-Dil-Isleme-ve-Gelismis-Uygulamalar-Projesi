@@ -78,3 +78,27 @@ docker compose cp api:/app/veri/kayitlar.sqlite3 ./yedek_kayitlar.sqlite3
 ```
 
 Qdrant verisinin yedeği gerekmez: chunk dosyasından açılışta yeniden üretilir.
+
+## Sohbet tabloları (v2)
+
+`sohbetler` — bir konuşma
+
+| Sütun | Açıklama |
+|---|---|
+| `id` | uuid4 (hex), adres çubuğunda `/s/<id>` |
+| `baslik`, `baslik_elle` | İlk mevzuat sorusundan yönlendirme çağrısıyla üretilir; kullanıcı değiştirirse `baslik_elle = 1` olur ve artık otomatik değişmez |
+| `olusturma`, `guncelleme` | Milisaniyeli ISO 8601; liste `guncelleme`'ye göre sıralanır |
+| `ozet`, `ozet_son_mesaj` | Sıkıştırmada üretilen özet ve kapsadığı son mesajın id'si. Modele özet + bu id'den sonraki mesajlar gider |
+| `baglam_token` | Bir sonraki çağrıda taşınacak tahmini token (tiktoken o200k_base) |
+
+`mesajlar` — konuşmanın mesajları (`sohbet_id` → `sohbetler`, silmede CASCADE)
+
+| Sütun | Açıklama |
+|---|---|
+| `rol` | `user`, `assistant` ya da `ozet` (sıkıştırma ayracı; özet metni) |
+| `icerik` | Mesaj metni. Kullanıcı mesajı kaynaksız, ham hâliyle saklanır |
+| `arama_sorgusu`, `kaynaklar` | Asistan: aramada kullanılan sorgu ve kaynak kartları (JSON). Arama yoksa NULL / `[]` |
+| `sorgu_id` | Asistan cevabının `sorgular` satırı. Geri bildirim bu id ile bağlanır |
+| `sure_ms`, `durum` | Turun toplam süresi; `tamam`, `durduruldu` (kullanıcı durdurdu, yarım metin saklanır) ya da `hata` |
+
+Kişi bilgisi (IP, oturum, kullanıcı adı) tutulmaz. Kimlik doğrulama olmadığı için bütün sohbetler aynı listede görünür. Faz 7'de dışarı açılırken kullanıcı ayrımı gerekir.

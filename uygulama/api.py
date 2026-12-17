@@ -5,21 +5,25 @@
 """
 from __future__ import annotations
 
+import json
 import sys
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from . import ayarlar
 from .kayit import Kayitci
 from .rag import ModelHatasi, RagServisi, belge_bilgileri, openai_cagir
+from .sohbet import OpenAIIstemcisi, SohbetServisi
 
 STATIK = Path(__file__).resolve().parent / "statik"
+# React arayüzü (arayuz/, `npm run build`). Derlenmemişse eski tek sayfalık arayüz sunulur.
+ARAYUZ = Path(ayarlar.ayar("ARAYUZ_DIZINI", str(ayarlar.KOK / "arayuz" / "dist")))
 ISINMA_SORULARI = [
     "kredi kartı",
     "Mevduat hesabı nasıl açılır?",
@@ -82,6 +86,21 @@ class GeriBildirimIstegi(BaseModel):
         return v
 
 
+class MesajIstegi(BaseModel):
+    icerik: str = Field(..., min_length=1, max_length=ayarlar.SORU_MAKS_KARAKTER)
+
+    @field_validator("icerik")
+    @classmethod
+    def bos_olmasin(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("Mesaj boş olamaz")
+        return v
+
+
+class SohbetGuncelleme(BaseModel):
+    baslik: str = Field(..., min_length=1, max_length=120)
+
+
 def _varsayilan_servisler():
     from .arama import QdrantArayici, istemci
 
@@ -97,26 +116,105 @@ def _varsayilan_servisler():
     if not anahtar:
         print("[api] UYARI: OPENAI_API_KEY yok; /api/sor 503 döner.", file=sys.stderr)
     rag = RagServisi(arayici, openai_cagir(anahtar) if anahtar else None)
-    return rag, Kayitci(ayarlar.veritabani_yolu())
+    kayitci = Kayitci(ayarlar.veritabani_yolu())
+    return rag, kayitci, SohbetServisi(rag, OpenAIIstemcisi(anahtar) if anahtar else None, kayitci)
 
 
-def uygulama_olustur(rag: RagServisi | None = None, kayitci: Kayitci | None = None) -> FastAPI:
+def uygulama_olustur(rag: RagServisi | None = None, kayitci: Kayitci | None = None,
+                     sohbet: SohbetServisi | None = None) -> FastAPI:
     """Testler sahte arama/model ve geçici veritabanı verebilir; verilmezse gerçek servisler kurulur."""
 
     @asynccontextmanager
     async def yasam(app: FastAPI):
         if rag is None or kayitci is None:
-            app.state.rag, app.state.kayitci = _varsayilan_servisler()
+            app.state.rag, app.state.kayitci, app.state.sohbet = _varsayilan_servisler()
         else:
             app.state.rag, app.state.kayitci = rag, kayitci
+            app.state.sohbet = sohbet or SohbetServisi(rag, None, kayitci)
         yield
 
-    app = FastAPI(title="Bankacılık Mevzuatı Soru-Cevap", version="1.0", lifespan=yasam)
+    app = FastAPI(title="Bankacılık Mevzuatı Soru-Cevap", version="2.0", lifespan=yasam)
     app.mount("/statik", StaticFiles(directory=STATIK), name="statik")
+    react_var = (ARAYUZ / "index.html").exists()
+    if react_var and (ARAYUZ / "assets").exists():
+        app.mount("/assets", StaticFiles(directory=ARAYUZ / "assets"), name="assets")
 
     @app.get("/", include_in_schema=False)
     def ana_sayfa():
+        return FileResponse(ARAYUZ / "index.html" if react_var else STATIK / "index.html")
+
+    @app.get("/s/{sohbet_id}", include_in_schema=False)
+    def sohbet_sayfasi(sohbet_id: str):
+        """React arayüzünde sohbet bağlantısı (/s/<id>) yenilendiğinde aynı sayfa açılır."""
+        return FileResponse(ARAYUZ / "index.html" if react_var else STATIK / "index.html")
+
+    @app.get("/klasik", include_in_schema=False)
+    def klasik_sayfa():
+        """Faz 6'nın tek soruluk arayüzü (karşılaştırma için)."""
         return FileResponse(STATIK / "index.html")
+
+    # --- Sohbetler ---------------------------------------------------------------------
+
+    def _sohbet_bul(sohbet_id: str) -> dict:
+        s = app.state.kayitci.sohbet_oku(sohbet_id)
+        if s is None:
+            raise HTTPException(404, "Sohbet bulunamadı.")
+        return s
+
+    @app.get("/api/sohbetler")
+    def sohbet_listesi():
+        return app.state.kayitci.sohbetler()
+
+    @app.post("/api/sohbetler", status_code=201)
+    def sohbet_olustur():
+        s = app.state.kayitci.sohbet_olustur()
+        return {**s, "baglam": app.state.sohbet.baglam_durumu(s["id"])}
+
+    @app.get("/api/sohbetler/{sohbet_id}")
+    def sohbet_detay(sohbet_id: str):
+        s = _sohbet_bul(sohbet_id)
+        return {**s, "mesajlar": app.state.kayitci.mesajlar(sohbet_id),
+                "baglam": app.state.sohbet.baglam_durumu(sohbet_id)}
+
+    @app.patch("/api/sohbetler/{sohbet_id}")
+    def sohbet_yeniden_adlandir(sohbet_id: str, istek: SohbetGuncelleme):
+        _sohbet_bul(sohbet_id)
+        app.state.kayitci.sohbet_guncelle(sohbet_id, baslik=istek.baslik.strip(), baslik_elle=1)
+        return app.state.kayitci.sohbet_oku(sohbet_id)
+
+    @app.delete("/api/sohbetler/{sohbet_id}", status_code=204)
+    def sohbet_sil(sohbet_id: str):
+        if not app.state.kayitci.sohbet_sil(sohbet_id):
+            raise HTTPException(404, "Sohbet bulunamadı.")
+
+    @app.post("/api/sohbetler/{sohbet_id}/sikistir")
+    async def sohbet_sikistir(sohbet_id: str):
+        _sohbet_bul(sohbet_id)
+        if app.state.sohbet.model is None:
+            raise HTTPException(503, "Model anahtarı tanımlı değil (OPENAI_API_KEY).")
+        sonuc = await app.state.sohbet.sikistir(sohbet_id, zorla=True)
+        if sonuc is None:
+            raise HTTPException(409, "Özetlenecek kadar mesaj yok.")
+        return sonuc
+
+    @app.post("/api/sohbetler/{sohbet_id}/mesaj")
+    async def mesaj_gonder(sohbet_id: str, istek: MesajIstegi):
+        """Server-Sent Events: her satır `data: {"tur": ...}`. Olay türleri sohbet.py'de."""
+        _sohbet_bul(sohbet_id)
+        servis: SohbetServisi = app.state.sohbet
+        if servis.model is None:
+            raise HTTPException(503, "Model anahtarı tanımlı değil (OPENAI_API_KEY).")
+
+        async def akis():
+            try:
+                async for olay in servis.mesaj_gonder(sohbet_id, istek.icerik):
+                    yield f"data: {json.dumps(olay, ensure_ascii=False)}\n\n"
+            except Exception as e:  # beklenmeyen hata: istemciye bildir, sunucuyu düşürme
+                print(f"[api] sohbet hatası: {type(e).__name__}: {e}", file=sys.stderr)
+                yield f"data: {json.dumps({'tur': 'hata', 'metin': 'Beklenmeyen bir hata oluştu.'})}\n\n"
+
+        return StreamingResponse(akis(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
     @app.get("/api/saglik")
     def saglik():

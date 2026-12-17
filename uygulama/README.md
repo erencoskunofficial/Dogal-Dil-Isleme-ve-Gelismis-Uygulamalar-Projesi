@@ -10,6 +10,36 @@ Kullanıcı sorusunu korpustaki 13 mevzuat belgesinde arar, en yakın 5 fıkray�
 
 Aynılık testlerle korunur: `testler/test_entegrasyon.py` uygulamanın Qdrant aramasının 100 sorunun hepsinde Faz 5'te modele verilen 5 fıkrayı bulduğunu kontrol eder.
 
+## Sohbet arayüzü (v2)
+
+`/` adresinde React arayüzü (`arayuz/`) çalışır:
+- Sohbet geçmişi kenar çubuğunda tutulur; her sohbet `/s/<id>` adresinde açılır, kaldığı yerden devam edilir.
+- Cevaplar token token akar (Server-Sent Events).
+- Model düşünürken adımlar canlı gösterilir: değerlendirme → arama (sorgu ve bulunan maddeler) → cevap.
+- Eski tek soruluk arayüz `/klasik` adresindedir.
+
+Bir turda olanlar (`uygulama/sohbet.py`):
+
+1. **Bağlam kontrolü:** Bu turun kaynaklarıyla bağlam bütçesinin %75'i aşılacaksa, eski mesajlar önce özetlenir (sıkıştırma). Sohbette "Önceki mesajlar özetlendi" ayracı görünür.
+2. **Yönlendirme:** Hızlı bir model çağrısı (akıl yürütme kapalı) mesajın mevzuat araması gerektirip gerektirmediğine karar verir.
+   - "Merhaba" veya "teşekkürler" gibi mesajlarda arama yapılmaz.
+   - Takip sorusu ("peki banka kartım da kapanır mı?") geçmişe bakılarak tek başına anlaşılır bir arama sorgusuna çevrilir.
+3. **Arama:** Faz 5 ile aynı yöntem kullanılır. Kaynak kartları cevaptan önce gönderilir.
+4. **Cevap:** Faz 5 istemi ve model ayarlarıyla, akışlı olarak üretilir. Modele sistem istemi, varsa özet, özetten sonraki mesajlar ve bu turun kaynaklarıyla soru gider. Eski turların kaynak metinleri taşınmaz; gerekirse yeni arama yapılır.
+
+Geçmişi olmayan bir sohbetteki **ilk mevzuat sorusunda modele giden mesajlar Faz 5'tekiyle birebir aynıdır** (`testler/test_sohbet.py`). Faz 5 doğruluğu bu durumda aynen geçerlidir. Çok turlu sohbetler Faz 5'te ölçülmedi.
+
+gpt-6.1-terra, Chat Completions API'de araç çağırmayı yalnızca `reasoning_effort="none"` ile kabul ediyor. Cevabın Faz 5'teki gibi akıl yürütme açıkken üretilmesi için araç çağırma yerine ayrı bir yönlendirme çağrısı kullanıldı.
+
+**Bağlam göstergesi:** Üst çubuktaki halka, bir sonraki çağrıda taşınacak token miktarını gösterir. Bu miktar tiktoken `o200k_base` ile sayılır; bütçe `BAGLAM_PENCERESI` = 32.000 token. Halkaya tıklanınca ayrıntı açılır ve "Şimdi sıkıştır" ile elle özetleme yapılabilir.
+
+**Arayüz geliştirme:**
+
+```powershell
+cd arayuz; npm install; npm run dev     # http://127.0.0.1:5173, /api → 127.0.0.1:8000
+npm run build                            # arayuz/dist → FastAPI / adresinde sunar
+```
+
 ## Docker ile çalıştırma
 
 Gerekenler: Docker (Compose v2) ve kökte `.env` dosyası (`.env.example`'dan kopyalayın, `OPENAI_API_KEY` yazın).
@@ -25,7 +55,7 @@ docker compose up -d --build
 
 | Konteyner | İmaj | Port | Volume |
 |---|---|---|---|
-| `api` | `mevzuat-soru-cevap:1.0` (bu klasörün `Dockerfile`'ı) | 127.0.0.1:8000 | `hf_onbellek` (model), `embedding_onbellek` (vektörler), `uygulama_veri` (SQLite) |
+| `api` | `mevzuat-soru-cevap:2.0` (kökteki `Dockerfile`; React arayüzü imajda derlenir) | 127.0.0.1:8000 | `hf_onbellek` (model), `embedding_onbellek` (vektörler), `uygulama_veri` (SQLite) |
 | `qdrant` | `qdrant/qdrant:v1.20.4` | dışarı açık değil | `qdrant_veri` |
 
 ## Docker'sız (geliştirme)
@@ -46,6 +76,10 @@ py -3.13 -m venv .venv
 | `POST /api/sor` | `{"soru": "..."}` (1–1.000 karakter) → `sorgu_id`, `cevap`, `kaynaklar[5]` (belge, madde, fıkra, başlık, sayfa, benzerlik, metin, resmî metin bağlantısı), model sürümü, süreler. Model hatasında 502, anahtar yoksa 503 |
 | `POST /api/geri-bildirim` | `{"sorgu_id": 1, "deger": 1 \| -1, "yorum": "..."}` → 201; sorgu yoksa 404 |
 | `GET /api/belgeler` | Korpustaki 13 belgenin künyesi |
+| `GET/POST /api/sohbetler` | Sohbet listesi (son güncellenen üstte) / yeni sohbet |
+| `GET/PATCH/DELETE /api/sohbetler/{id}` | Mesajlar + bağlam doluluğu / yeniden adlandırma / silme |
+| `POST /api/sohbetler/{id}/mesaj` | `{"icerik": "..."}` → `text/event-stream`. Olaylar: `durum`, `arama`, `kaynaklar`, `sikistirma`, `parca`, `bitti` (mesaj_id, sorgu_id, baglam), `hata` |
+| `POST /api/sohbetler/{id}/sikistir` | Eski mesajları elle özetler (409: özetlenecek mesaj yok) |
 | `GET /api/saglik` | Durum, model, Qdrant koleksiyonu ve chunk sayısı, kayıt sayaçları |
 
 Cevaptaki `[Kaynak N]` numaraları, modele verilen ve arayüzde listelenen kaynak sırasıyla aynıdır.
