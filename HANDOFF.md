@@ -52,7 +52,7 @@ python -X utf8 -I araclar/soru_dogrula.py --birlesik         # Hata: 0 demeli
 ```
 
 - Windows'ta `python` yerine `py` kullanılabilir.
-- Uygulama (Faz 6) için: kökte `.env.example`'ı `.env` olarak kopyalayıp `OPENAI_API_KEY` yazın, sonra `docker compose up -d --build`. React arayüzü imaj içinde derlenir; yalnızca arayüz geliştirirken `cd arayuz; npm install` gerekir. İlk açılışta model (~2,2 GB) indirilir ve 1.684 chunk kodlanır; bu makinede ~45 dk sürdü. Ayrıntı: `uygulama/README.md`.
+- Uygulama (Faz 6) için: kökte `.env.example`'ı `.env` olarak kopyalayıp `OPENAI_API_KEY` yazın, sonra `docker compose up -d --build`. React arayüzü imaj içinde derlenir; yalnızca arayüz geliştirirken `cd arayuz; npm install` gerekir. İlk açılışta model (~2,2 GB) indirilir. Chunk vektörleri 18 Aralık'tan beri repoda (`deneyler/faz4/onbellek/`, 6,9 MB) ve imaja giriyor, bu yüzden kodlama atlanır: model indikten sonra açılış ~35 sn. Daha önce vektörler her bilgisayarda yeniden hesaplanıyordu (30–45 dk). Adım adım kurulum: `uygulama/README.md`, "Docker ile çalıştırma".
 - `.gitattributes` dosyasındaki `* -text` ayarı satır sonu dönüşümünü kapatır. Bunu silmeyin; silinirse dondurulmuş dosyaların SHA-256 özetleri bozulur.
 
 ## Önemli kararlar (tekrar tartışmayın)

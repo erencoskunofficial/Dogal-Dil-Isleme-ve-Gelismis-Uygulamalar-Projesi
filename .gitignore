@@ -13,8 +13,10 @@ Veri_Seti_Hazirlik_Kenan/
 # Aday sürümler (yalnızca kesin sürümler depoda tutulur)
 surumler/*-rc/
 
-# Faz 4 embedding önbelleği (ara.py yeniden üretir)
-deneyler/faz4/onbellek/
+# Faz 4 embedding önbelleği (ara.py yeniden üretir). Seçilen fıkra + e5-large vektörleri
+# repoda tutulur: uygulamanın ilk açılışında ~30 dk'lık kodlamayı atlatır (Docker imajına girer).
+deneyler/faz4/onbellek/*
+!deneyler/faz4/onbellek/e5large_fikra_*.npy
 
 # API anahtarları (asla commit edilmez)
 .env

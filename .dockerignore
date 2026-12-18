@@ -4,6 +4,7 @@
 !deneyler/faz3_baseline.py
 !deneyler/faz5_rag.py
 !deneyler/faz4/ara.py
+!deneyler/faz4/onbellek/e5large_fikra_*.npy
 !teslim_kenan/chunks/chunks_son_hal/chunks_fikra.jsonl
 !surumler/v1.0/korpus/eren/belgeler.json
 !surumler/v1.0/korpus/kenan/belgeler.json

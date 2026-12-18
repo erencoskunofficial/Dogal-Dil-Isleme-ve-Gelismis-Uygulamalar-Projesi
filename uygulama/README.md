@@ -42,15 +42,27 @@ npm run build                            # arayuz/dist → FastAPI / adresinde s
 
 ## Docker ile çalıştırma
 
-Gerekenler: Docker (Compose v2) ve kökte `.env` dosyası (`.env.example`'dan kopyalayın, `OPENAI_API_KEY` yazın).
+Gerekenler: Docker Desktop (Compose v2, çalışır durumda) ve kökte `.env` dosyası.
 
-```powershell
-docker compose up -d --build
-```
+**Yeni bir bilgisayarda ilk kurulum:**
+
+1. Repoyu klonlayın:
+   ```powershell
+   git clone https://github.com/erencoskunofficial/Dogal-Dil-Isleme-ve-Gelismis-Uygulamalar-Projesi.git
+   cd Dogal-Dil-Isleme-ve-Gelismis-Uygulamalar-Projesi
+   ```
+2. `.env.example`'ı `.env` olarak kopyalayın. İçine `OPENAI_API_KEY` ile `GIRIS_KULLANICI` ve `GIRIS_SIFRE` yazın. Anahtar repoya ve sohbetlere yazılmaz; ekipten biri iletiyorsa özelden iletir.
+3. Docker Desktop açıkken uygulamayı başlatın:
+   ```powershell
+   docker compose up -d --build
+   ```
+4. Hazır olunca http://127.0.0.1:8000 adresini açın.
+
+İlk açılış birkaç dakika sürer: imaj derlenir ve embedding modeli (~2,2 GB) indirilir. Fıkra vektörleri repoda hazır olduğu için yeniden hesaplanmaz.
 
 - Arayüz: http://127.0.0.1:8000
 - API belgeleri (Swagger): http://127.0.0.1:8000/docs
-- İlk açılış uzun sürer: embedding modeli (~2,2 GB) indirilir ve 1.684 chunk CPU'da kodlanır. Durumu `docker compose logs -f api` ile izleyin; `Application startup complete` görünce hazırdır. Sonraki açılışlar volume'daki önbellekten okur.
+- İlk açılışta embedding modeli (~2,2 GB) indirilir. 1.684 chunk'ın vektörleri repoda hazırdır (`deneyler/faz4/onbellek/e5large_fikra_<parmak_izi>.npy`) ve imaja girer; yeni bir `embedding_onbellek` volume'u bunlarla dolar. Model indikten sonra açılış ~35 sn sürer (18 Aralık'ta temiz volume'la ölçüldü). Chunk dosyası değişirse parmak izi tutmaz ve vektörler CPU'da yeniden hesaplanır (~30–45 dk). Durumu `docker compose logs -f api` ile izleyin; `Application startup complete` görünce hazırdır.
 - Durdurma: `docker compose down` (veriler volume'larda kalır). Her şeyi silmek için `docker compose down -v`.
 
 | Konteyner | İmaj | Port | Volume |

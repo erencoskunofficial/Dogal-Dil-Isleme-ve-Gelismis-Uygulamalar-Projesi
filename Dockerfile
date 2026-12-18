@@ -30,6 +30,9 @@ RUN pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu \
 # Yalnızca uygulamanın okuduğu dosyalar (ölçülen hattın parçaları + dondurulmuş veri)
 COPY deneyler/faz3_baseline.py deneyler/faz5_rag.py deneyler/
 COPY deneyler/faz4/ara.py deneyler/faz4/
+# Hazır chunk vektörleri: yeni bir embedding_onbellek volume'u ilk açılışta bunlarla dolar, kodlama atlanır.
+# Chunk dosyası değişirse parmak izi tutmaz ve vektörler yeniden hesaplanır.
+COPY deneyler/faz4/onbellek/ deneyler/faz4/onbellek/
 COPY teslim_kenan/chunks/chunks_son_hal/chunks_fikra.jsonl teslim_kenan/chunks/chunks_son_hal/
 COPY surumler/v1.0/korpus/eren/belgeler.json surumler/v1.0/korpus/eren/
 COPY surumler/v1.0/korpus/kenan/belgeler.json surumler/v1.0/korpus/kenan/
