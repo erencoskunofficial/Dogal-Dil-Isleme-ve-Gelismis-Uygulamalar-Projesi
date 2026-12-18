@@ -22,3 +22,7 @@ deneyler/faz4/onbellek/
 # Faz 6 uygulamasının yerel verisi (SQLite kayıtları, yerel Qdrant) ve test önbelleği
 veri/
 .pytest_cache/
+
+# Kişisel e-posta içerir, herkese açık repoya girmez
+bildiri/ICMUSTED2026_form.docx
+bildiri/doldur_form.py
