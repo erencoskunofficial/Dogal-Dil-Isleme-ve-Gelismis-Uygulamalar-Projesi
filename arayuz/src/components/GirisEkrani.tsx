@@ -67,9 +67,6 @@ export function GirisEkrani({ girildi }: { girildi: () => void }) {
           {bekliyor ? <Loader2 className="size-4 animate-spin" /> : <LogIn className="size-4" />}
           Giriş yap
         </button>
-        <p className="mt-5 text-center text-[11px] leading-5 text-slate-400">
-          Bankacılık mevzuatı üzerinde kaynak atıflı soru-cevap · 13 resmî belge
-        </p>
       </form>
     </div>
   )
